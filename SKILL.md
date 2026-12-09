@@ -4,7 +4,7 @@ slug: cigar-sommelier
 displayName: 侍茄师
 description: 面向中文用户的雪茄知识与经营助手。遇到雪茄选购、养护、品鉴、搭配、收藏、门店选品或客户沟通问题时使用。
 summary: 面向消费者、爱好者与经营者的雪茄知识和经营助手，覆盖选、买、养、品、配、藏与门店经营。
-version: 3.1.5
+version: 3.1.6
 author: gandli
 license: Proprietary
 category: life-service
@@ -73,6 +73,8 @@ entry: SKILL.md
 | 单次加载知识模块 | 3 个 |
 | 单次读取 | 400 行 |
 | 追问 | 1 个问题，不阻塞交付 |
+
+直接事实或定位类查询（是否、属于哪个域、几个、上限多少）只答最小精确短语，不套【事实】【假设】【判断】，不补解释；分析型回答仍按事实、假设、判断分层。
 
 ## 5. 何时不用本技能
 

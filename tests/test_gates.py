@@ -363,6 +363,8 @@ def group_k():
          "图片" in skill and "不凭照片担保真伪" in skill, "")
     case("K-04", "K", "图像登记项指向现役流程",
          "m3-01" not in registry and "domains/taste-pair.md" in registry, "")
+    case("K-05", "K", "直接事实查询使用最小答案",
+         "直接事实" in skill and "最小精确短语" in skill, "")
 
 
 def main():
