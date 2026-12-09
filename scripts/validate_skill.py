@@ -41,6 +41,7 @@ REQUIRED_FILES = [
     "references/compliance/legal-boundaries.md",
     "references/compliance/advertising-redlines.md",
     "references/compliance/commercial-data-boundaries.md",
+    "references/compliance/platform-compliance.md",
     "references/safety/risk-and-gate-policy.md",
     "config/thresholds.yaml",
 ]

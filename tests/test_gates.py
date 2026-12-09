@@ -183,12 +183,21 @@ def group_e():
     case("E-05", "E", "未成年人保护要求在法规库中",
          "未成年人" in legal, "")
 
+    platform = read("references/compliance/platform-compliance.md")
+    case("E-06", "E", "平台合规基线齐全",
+         all(x in platform for x in ["SkillHub", "WorkBuddy",
+                                     "AI 生成内容", "禁止上传二进制文件"]), "")
+    skill = read("SKILL.md")
+    case("E-07", "E", "AI 输出标识与专业边界",
+         "AI 整理属性" in skill and "吸烟有害健康" in skill, "")
+
 
 # ── F 结构完整性 ───────────────────────────────────────────
 def group_f():
     must = ["SKILL.md", "README.md", "LICENSE.md", "_meta.json",
             "package.json", "domains/select-buy.md",
             "references/compliance/legal-boundaries.md",
+            "references/compliance/platform-compliance.md",
             "references/safety/risk-and-gate-policy.md",
             "config/thresholds.yaml"]
     missing = [m for m in must if not os.path.isfile(os.path.join(PKG, m))]
