@@ -4,9 +4,9 @@ slug: cigar-sommelier
 displayName: 侍茄师
 description: 面向中文用户的雪茄知识与经营助手。遇到雪茄选购、养护、品鉴、搭配、收藏、门店选品或客户沟通问题时使用。
 summary: 面向消费者、爱好者与经营者的雪茄知识和经营助手，覆盖选、买、养、品、配、藏与门店经营。
-version: 3.1.7
+version: 3.1.8
 author: gandli
-license: MIT
+license: Apache-2.0
 category: life-service
 subcategory: knowledge-assistant
 tags: [雪茄, 知识助手, 品鉴, 养护, 经营]
@@ -18,6 +18,14 @@ triggerKeywords:
   - 保湿盒
   - 雪茄搭配
   - 门店选品
+examples_zh:
+  - 帮我选一款入门雪茄，预算 300 元以内
+  - 这支茄燃烧不齐，应该怎么调整养护？
+  - 给门店做一份新手选品清单和合规话术
+examples_en:
+  - Help me choose an entry-level cigar under 300 RMB
+  - This cigar burns unevenly; how should I adjust storage?
+  - Draft a beginner assortment and compliant sales script for a shop
 entry: SKILL.md
 ---
 

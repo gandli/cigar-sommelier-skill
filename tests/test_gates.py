@@ -204,12 +204,13 @@ def group_f():
          not any(f.endswith(".artifact.json") for f in files), "")
 
     fm = read("SKILL.md")
-    fields = ["name:", "description:", "version:", "author:", "license:", "category:", "entry:"]
+    fields = ["name:", "description:", "version:", "author:", "license:",
+              "category:", "entry:", "examples_zh:", "examples_en:"]
     miss_f = [x for x in fields if x not in fm]
     case("F-05", "F", "frontmatter 字段齐全", len(miss_f) == 0, f"缺 {miss_f}")
 
     case("F-06", "F", "author 为 gandli", "gandli" in fm, "")
-    case("F-07", "F", "许可为 MIT", "license: MIT" in fm, "")
+    case("F-07", "F", "许可为 Apache-2.0", "license: Apache-2.0" in fm, "")
 
 
 # ── G 模板必填区 ───────────────────────────────────────────

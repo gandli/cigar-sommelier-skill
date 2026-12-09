@@ -44,7 +44,8 @@ REQUIRED_FILES = [
     "references/safety/risk-and-gate-policy.md",
     "config/thresholds.yaml",
 ]
-FM_FIELDS = ["name", "description", "version", "author", "license", "category", "entry"]
+FM_FIELDS = ["name", "description", "version", "author", "license", "category",
+            "entry", "examples_zh", "examples_en"]
 
 AUTHOR = "gandli"
 MAX_FILES = 200
@@ -80,11 +81,28 @@ def parse_frontmatter(text):
     end = text.find("\n---", 3)
     if end == -1:
         return {}
+    lines = text[3:end].split("\n")
     fm = {}
-    for line in text[3:end].split("\n"):
+    i = 0
+    while i < len(lines):
+        line = lines[i]
         if ":" in line and not line.startswith(" "):
             k, v = line.split(":", 1)
-            fm[k.strip()] = v.strip().strip('"').strip("'")
+            k = k.strip()
+            v = v.strip().strip('"').strip("'")
+            items = []
+            j = i + 1
+            while j < len(lines) and lines[j].startswith(" "):
+                item = lines[j].strip()
+                if item.startswith("- "):
+                    items.append(item[2:].strip())
+                j += 1
+            if not v and items:
+                fm[k] = " | ".join(items)
+                i = j
+                continue
+            fm[k] = v
+        i += 1
     return fm
 
 
