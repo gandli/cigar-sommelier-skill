@@ -191,8 +191,8 @@ def group_e():
     skill = read("SKILL.md")
     case("E-07", "E", "AI 输出标识与专业边界",
          all(x in skill for x in ["AI 整理属性", "不构成专业意见",
-                                  "直接事实问答不套", "吸烟有害健康",
-                                  "单独同意"])
+                                  "AI 整理：", "不套免责声明",
+                                  "吸烟有害健康", "单独同意"])
          and "不构成医疗、法律或投资建议" in platform, "")
 
 
