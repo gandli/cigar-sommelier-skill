@@ -4,7 +4,7 @@ slug: cigar-sommelier-gandli
 displayName: 私人雪茄侍师
 description: 面向中文用户的雪茄知识与经营助手。遇到雪茄选购、养护、品鉴、搭配、收藏、门店选品或客户沟通问题时使用。
 summary: 面向消费者、爱好者与经营者的雪茄知识和经营助手，覆盖选、买、养、品、配、藏与门店经营。
-version: 3.1.1
+version: 3.1.2
 author: gandli
 license: Proprietary
 category: life-service
