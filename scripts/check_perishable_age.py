@@ -28,9 +28,6 @@ BASIS_FILES = [
     "references/compliance/commercial-data-boundaries.md",
     "references/safety/risk-and-gate-policy.md",
     "references/data-sources-p0.md",
-    "references/data-sources-p1.md",
-    "references/data-sources-p2.md",
-    "references/data-sources-p3.md",
     "references/p3-registry.md",
 ]
 

@@ -1,7 +1,7 @@
 # 品吸记录卡
 
 > 版本 v3.0 ｜ 用途：D3 品鉴指导与茄库台账的记录载体
-> 配套：`templates/flavor-wheel.md`（打标卡）、`assets/flavor-wheel/index.html`（交互版）
+> 配套：`templates/flavor-wheel.md`（打标卡）、`data/flavor-data.json`（词库数据源）
 
 ---
 

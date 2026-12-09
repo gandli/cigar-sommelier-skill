@@ -1,7 +1,7 @@
 # 风味轮打标卡
 
 > 用途：品吸时逐项打标，产出可复用的风味记录
-> 数据源：`assets/flavor-wheel/flavor-data.json`（唯一权威源）
+> 数据源：`data/flavor-data.json`（唯一权威源）
 > 本文件为其 Markdown 只读镜像，两者词条须一致
 
 ---
@@ -123,4 +123,4 @@
 3. 三段分别记录，体现变化
 4. 记录须注明"个人口感存在差异"
 
-**交互版**：见 `assets/flavor-wheel/index.html`（本地打开，可勾选打标）
+**结构化数据**：见 `data/flavor-data.json`（可直接解析或复用到表格）

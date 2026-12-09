@@ -2,7 +2,7 @@
 
 > 层级：P0 ｜ 版本 v1.0 ｜ 基准日 2026-10-19
 > 用途：划定**绝对不可碰**的数据红线，防止技能成为违规抓取工具
-> 配套：`data-sources-p0.md` ~ `data-sources-p3.md`（登记），`authoritative-source-map.md`（分级）
+> 配套：`data-sources-p0.md`、`p3-registry.md`（登记），`authoritative-source-map.md`（分级）
 
 ---
 

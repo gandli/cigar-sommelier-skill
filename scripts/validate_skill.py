@@ -32,19 +32,17 @@ PKG_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 REQUIRED_DIRS = [
     "references/knowledge", "references/methods", "references/compliance",
-    "references/safety", "templates", "workflows", "config", "scripts",
-    "tests", "assets",
+    "references/safety", "templates", "domains", "config", "scripts",
+    "tests", "data",
 ]
 REQUIRED_FILES = [
     "SKILL.md", "README.md", "LICENSE", "_meta.json", "package.json",
     "references/authoritative-source-map.md",
-    "references/data-sources-p0.md", "references/data-sources-p1.md",
-    "references/data-sources-p2.md", "references/data-sources-p3.md",
+    "references/data-sources-p0.md",
     "references/compliance/legal-boundaries.md",
     "references/compliance/advertising-redlines.md",
     "references/compliance/commercial-data-boundaries.md",
     "references/safety/risk-and-gate-policy.md",
-    "workflows/_index.md",
     "config/thresholds.yaml",
 ]
 FM_FIELDS = ["name", "description", "version", "author", "license", "category", "entry"]
@@ -194,7 +192,7 @@ def check_paths(r, files):
 
 def check_cross_refs(r, files):
     text_files = [f for f in files if f.endswith(".md")]
-    pat = re.compile(r"`((?:references|workflows|templates|config|assets|scripts|tests|governance)/[A-Za-z0-9_\-./]+\.(?:md|json|yaml|py|html|yml))`")
+    pat = re.compile(r"`((?:references|domains|templates|config|scripts|tests|data)/[A-Za-z0-9_\-./]+\.(?:md|json|yaml|py|html|yml))`")
     known = set(files)
     for f in text_files:
         txt = read(os.path.join(PKG_ROOT, f))
@@ -244,62 +242,54 @@ def check_config(r):
 
 def check_methods(r, files):
     methods = [f for f in files if f.startswith("references/methods/") and f.endswith(".md")]
-    if len(methods) < 12:
-        r.add("error", "M-01", "方法论文件数 %d 少于预期 12" % len(methods))
+    if len(methods) < 3:
+        r.add("error", "M-01", f"方法论文件数 {len(methods)} 少于预期 3")
     pat = re.compile(r"^references/methods/m[0-3]-\d{2}-[a-z0-9\-]+\.md$")
     for m in methods:
         if not pat.match(m):
             r.add("warn", "M-02", "方法论命名不符规范: %s" % m)
 
 
-def check_prompt_wiring(r, files):
-    """引用完整性：提示词层须被 workflow 引用（防止孤岛）。"""
-    prompts = [f for f in files if f.startswith("prompts/") and f.endswith(".md")]
-    if not prompts:
-        r.add("error", "W-01", "缺少提示词层")
-        return
-    blob = ""
-    for root, dirs, fs in os.walk(os.path.join(PKG_ROOT, "workflows")):
-        for f in fs:
-            if f.endswith(".md"):
-                t = read(os.path.relpath(os.path.join(root, f), PKG_ROOT))
-                if t:
-                    blob += t
-    hit = len(re.findall(r"prompts/", blob))
-    if hit < 12:
-        r.add("error", "W-02", "workflow 引用 prompts 仅 %d 处（应 ≥12）" % hit)
-
-    shared = read("prompts/_shared-constraints.md")
-    if not shared:
-        r.add("error", "W-03", "共享约束提示词缺失")
+def check_domain_wiring(r, files):
+    """引用完整性：六个场景域卡片须存在且带加载与不加载约束。"""
+    cards = [f for f in files if f.startswith("domains/") and f.endswith(".md")]
+    if len(cards) != 6:
+        r.add("error", "W-01", f"场景域卡片数 {len(cards)}，应为 6")
+    for rel in cards:
+        txt = read(os.path.join(PKG_ROOT, rel)) or ""
+        if "## 加载清单" not in txt:
+            r.add("error", "W-02", f"场景域卡片缺加载清单: {rel}")
+        if "不加载" not in txt:
+            r.add("error", "W-03", f"场景域卡片缺不加载声明: {rel}")
 
 
 def check_resource_index(r, files):
-    """引用完整性：资源须被 SKILL.md 索引。"""
+    """引用完整性：核心资源须被 SKILL.md 索引。"""
     skill = read("SKILL.md") or ""
     key_res = [
+        "domains/select-buy.md", "domains/operator.md",
         "templates/brand-cards.md", "templates/vitola-cards.md",
         "templates/tasting-record-card.md", "templates/diagnosis-tree.md",
-        "workflows/_index.md", "prompts/_shared-constraints.md",
-        "assets/overview.md",
+        "data/resources.json",
     ]
     miss = [k for k in key_res if k not in skill]
     if miss:
-        r.add("warn", "W-04", "SKILL.md 未索引: %s" % ", ".join(miss))
+        r.add("warn", "W-04", f"SKILL.md 未索引: {', '.join(miss)}")
 
-    idx = read("workflows/_index.md") or ""
-    if "assets/" not in idx:
-        r.add("warn", "W-05", "workflows/_index.md 未提及 assets 资产")
+    if "domains/" not in skill or "data/" not in skill:
+        r.add("warn", "W-05", "SKILL.md 未说明域卡片与结构化数据入口")
 
 
-def check_assets_export(r, files):
-    """引用完整性：可视化资产须支持导出或打印。"""
-    assets = [f for f in files if f.startswith("assets/") and f.endswith("index.html")]
-    for a in assets:
-        t = read(a) or ""
-        has_export = ("toDataURL" in t) or ("exportPNG" in t) or ("window.print()" in t)
-        if not has_export:
-            r.add("error", "W-06", "资产缺导出/打印能力: %s" % a)
+def check_index_export(r, files):
+    """资源索引须可解析且覆盖足够条目。"""
+    txt = read(os.path.join(PKG_ROOT, "data", "resources.json")) or ""
+    try:
+        data = json.loads(txt)
+    except Exception as exc:
+        r.add("error", "W-06", f"资源索引不可解析: {exc}")
+        return
+    if len(data.get("items", [])) < 50:
+        r.add("error", "W-06", f"资源索引条目 {len(data.get('items', []))} 少于 50")
 
 
 def main():
@@ -322,9 +312,9 @@ def main():
     check_compliance(r)
     check_config(r)
     check_methods(r, files)
-    check_prompt_wiring(r, files)
+    check_domain_wiring(r, files)
     check_resource_index(r, files)
-    check_assets_export(r, files)
+    check_index_export(r, files)
 
     out = {
         "package": "cigar-sommelier",

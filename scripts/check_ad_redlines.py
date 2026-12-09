@@ -24,7 +24,7 @@ PKG_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRAFT_PATHS = [
     "templates/content-draft.md",
     "templates/content-outline.md",
-    "workflows/d6-content-reuse/content-reuse.md",
+    "domains/operator.md",
 ]
 
 # 红线规则: (规则ID, 描述, 正则)

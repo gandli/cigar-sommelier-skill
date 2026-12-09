@@ -1,0 +1,58 @@
+name: publish-skillhub
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skillhub-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SKILLHUB_API_KEY: ${{ secrets.SKILLHUB_API_KEY }}
+      PUBLISH_CHANGELOG: ${{ github.event.head_commit.message || '手动触发更新' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Skip when API key is absent
+        if: env.SKILLHUB_API_KEY == ''
+        run: echo "SKILLHUB_API_KEY 未配置，跳过 SkillHub 发布。"
+
+      - name: Install SkillHub CLI
+        if: env.SKILLHUB_API_KEY != ''
+        run: |
+          curl -fsSL https://skillhub.cn/install/install.sh \
+            | bash -s -- --cli-only
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Verify CLI
+        if: env.SKILLHUB_API_KEY != ''
+        run: skillhub --version
+
+      - name: Login
+        if: env.SKILLHUB_API_KEY != ''
+        run: >-
+          skillhub login --key "$SKILLHUB_API_KEY"
+          --host https://api.skillhub.cn
+
+      - name: Verify identity
+        if: env.SKILLHUB_API_KEY != ''
+        run: skillhub auth whoami
+
+      - name: Dry run
+        if: env.SKILLHUB_API_KEY != ''
+        run: skillhub publish . --dry-run
+
+      - name: Publish update
+        if: env.SKILLHUB_API_KEY != ''
+        run: skillhub publish . --changelog "$PUBLISH_CHANGELOG"

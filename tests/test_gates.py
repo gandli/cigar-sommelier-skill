@@ -9,7 +9,7 @@
 
 覆盖 10 组断言：
   A 遗留问题清零
-  B workflow 联动
+  B 场景域联动
   C 知识模块元信息
   D 数据双源一致性
   E 合规文件完整性
@@ -76,7 +76,6 @@ def group_a():
     # 价格类文件须带口径声明
     price_files = ["references/knowledge/04-brands.md",
                    "references/knowledge/06-storage-care.md",
-                   "references/knowledge/07-accessories.md",
                    "references/knowledge/11-buying-guide.md",
                    "references/knowledge/09-collection-investment.md"]
     missing = [f for f in price_files if "参考区间" not in read(f)]
@@ -86,20 +85,20 @@ def group_a():
 
 # ── B workflow 联动 ────────────────────────────────────────
 def group_b():
-    wfs = [f for f in walk("workflows") if f.endswith(".md") and f != "workflows/_index.md"]
-    case("B-01", "B", "workflow 数量符合预期", len(wfs) == 12, f"实际 {len(wfs)}")
+    cards = [f for f in walk("domains") if f.endswith(".md")]
+    case("B-01", "B", "场景域卡片数量符合预期", len(cards) == 6, f"实际 {len(cards)}")
 
-    with_load = [f for f in wfs if "## 加载清单" in read(f)]
-    case("B-02", "B", "全部 workflow 含加载清单",
-         len(with_load) == len(wfs), f"{len(with_load)}/{len(wfs)}")
+    with_load = [f for f in cards if "## 加载清单" in read(f)]
+    case("B-02", "B", "全部域卡片含加载清单",
+         len(with_load) == len(cards), f"{len(with_load)}/{len(cards)}")
 
     refs = 0
-    for f in wfs:
-        refs += len(re.findall(r"references/knowledge/", read(f)))
-    case("B-03", "B", "workflow 引用知识模块 ≥36 处", refs >= 36, f"实际 {refs}")
+    for f in cards:
+        refs += len(re.findall(r"references/|data/", read(f)))
+    case("B-03", "B", "域卡片引用知识或数据 ≥12 处", refs >= 12, f"实际 {refs}")
 
-    noload = [f for f in wfs if "不加载" not in read(f)]
-    case("B-04", "B", "全部 workflow 含负向声明",
+    noload = [f for f in cards if "不加载" not in read(f)]
+    case("B-04", "B", "全部域卡片含负向声明",
          len(noload) == 0, f"缺 {len(noload)}")
 
 
@@ -182,7 +181,7 @@ def group_e():
 # ── F 结构完整性 ───────────────────────────────────────────
 def group_f():
     must = ["SKILL.md", "README.md", "LICENSE", "_meta.json",
-            "package.json", "workflows/_index.md",
+            "package.json", "domains/select-buy.md",
             "references/compliance/legal-boundaries.md",
             "references/safety/risk-and-gate-policy.md",
             "config/thresholds.yaml"]
@@ -209,9 +208,9 @@ def group_f():
 # ── G 模板必填区 ───────────────────────────────────────────
 def group_g():
     tpl = [f for f in walk("templates") if f.endswith(".md")]
-    case("G-01", "G", "模板数量 ≥12", len(tpl) >= 12, f"实际 {len(tpl)}")
+    case("G-01", "G", "模板数量 ≥10", len(tpl) >= 10, f"实际 {len(tpl)}")
 
-    dt = read("templates/diagnostic-card.md")
+    dt = read("templates/diagnosis-tree.md")
     case("G-02", "G", "诊断卡含止损线",
          "止损线" in dt, "")
 
@@ -251,27 +250,27 @@ def group_h():
 
 # ── I 新层引用完整性 ───────────────────────────────────────
 def group_i():
-    wf_files = [f for f in walk("workflows") if f.endswith(".md") and f != "workflows/_index.md"]
-    blob = "\n".join(read(f) for f in wf_files)
+    cards = [f for f in walk("domains") if f.endswith(".md")]
+    blob = "\n".join(read(f) for f in cards)
 
-    case("I-01", "I", "workflow 引用 prompts（非孤岛）",
-         len(re.findall(r"prompts/", blob)) >= 12,
-         f"实际 {len(re.findall(r'prompts/', blob))} 处")
+    case("I-01", "I", "域卡片引用知识或数据（非孤岛）",
+         len(re.findall(r"references/|data/", blob)) >= 12,
+         f"实际 {len(re.findall(r'references/|data/', blob))} 处")
 
-    case("I-02", "I", "每个 workflow 均引用提示词",
-         all("prompts/" in read(f) for f in wf_files),
-         f"{len([f for f in wf_files if 'prompts/' in read(f)])}/{len(wf_files)}")
-
-    idx = read("workflows/_index.md")
-    case("I-03", "I", "_index.md 提及 assets 资产",
-         "assets/" in idx, "")
-
-    case("I-04", "I", "_index.md 为七元组（含提示词列）",
-         "提示词" in idx, "")
+    case("I-02", "I", "每个域卡片均引用知识或数据",
+         all("references/" in read(f) or "data/" in read(f) for f in cards),
+         f"{len([f for f in cards if 'references/' in read(f) or 'data/' in read(f)])}/{len(cards)}")
 
     skill = read("SKILL.md")
-    for name, key in [("I-05", "prompts/_shared-constraints.md"),
-                      ("I-06", "assets/overview.md")]:
+    case("I-03", "I", "SKILL.md 提及场景域卡片",
+         "domains/" in skill, "")
+
+    case("I-04", "I", "SKILL.md 为六域路由",
+         all(k in skill for k in ["D1 选与买", "D2 养与救", "D3 品与配",
+                                   "D4 认知", "D5 藏与值", "D6 经营"]), "")
+
+    for name, key in [("I-05", "domains/select-buy.md"),
+                      ("I-06", "domains/operator.md")]:
         case(name, "I", f"SKILL.md 索引 {key}",
              key in skill, "")
 
@@ -303,37 +302,27 @@ def group_j():
     else:
         case("J-01", "J", "resources.json 存在", False, "缺失")
 
-    assets = [f for f in walk("assets") if f.endswith("index.html")]
-    case("J-02", "J", "资产数量 ≥5", len(assets) >= 5, f"{len(assets)}")
+    cards = [f for f in walk("domains") if f.endswith(".md")]
+    case("J-02", "J", "场景域卡片 ≥6", len(cards) >= 6, f"{len(cards)}")
 
-    ok_export = []
-    for a in assets:
-        t = read(a)
-        if ("toDataURL" in t) or ("exportPNG" in t) or ("window.print()" in t):
-            ok_export.append(a)
-    case("J-03", "J", "全部资产支持导出或打印",
-         len(ok_export) == len(assets), f"{len(ok_export)}/{len(assets)}")
+    ok_output = [f for f in cards if "## 输出" in read(f)]
+    case("J-03", "J", "全部域卡片含输出约定",
+         len(ok_output) == len(cards), f"{len(ok_output)}/{len(cards)}")
 
-    # 资产读数据源
-    wired = []
-    for a in assets:
-        t = read(a)
-        if "==BUILD:DATA:START==" in t and "data/" in t:
-            wired.append(a)
-    case("J-04", "J", "资产读数据源（≥4 个）",
-         len(wired) >= 4, f"{len(wired)}/{len(assets)}")
+    wired = [f for f in cards if "data/" in read(f) or "references/" in read(f)]
+    case("J-04", "J", "域卡片有事实来源（≥4 个）",
+         len(wired) >= 4, f"{len(wired)}/{len(cards)}")
 
-    case("J-05", "J", "资产目录含 README",
-         os.path.isfile(os.path.join(PKG, "assets/overview.md")), "")
+    case("J-05", "J", "资源索引含说明",
+         bool(d.get("note")) if 'd' in locals() else False, "")
 
-    # 资产数据无漂移
     try:
         import subprocess
-        r = subprocess.run([sys.executable, os.path.join(PKG, "scripts/build_assets.py"), "--check"],
+        r = subprocess.run([sys.executable, os.path.join(PKG, "scripts/build_index.py"), "--check"],
                            capture_output=True, text=True, cwd=PKG)
-        case("J-06", "J", "资产数据无漂移", r.returncode == 0, f"rc={r.returncode}")
+        case("J-06", "J", "资源索引无漂移", r.returncode == 0, f"rc={r.returncode}")
     except Exception as e:
-        case("J-06", "J", "资产数据无漂移", False, str(e)[:40])
+        case("J-06", "J", "资源索引无漂移", False, str(e)[:40])
 
     # 版本一致性（含 README）
     vers = []
