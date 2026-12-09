@@ -13,6 +13,16 @@
 4. 搭配遵循强度对应与风味互补，给出不搭配项与原因。
 5. 明确不入肺；出现不适立即停止。
 
+## 图片输入分支
+
+当用户上传品鉴照片时启用本分支，不新建图像数据库：
+
+1. 只记录可见事实：茄衣颜色、油光、纹理、完整度、茄帽、腰花可辨文字、燃烧线、烟灰与摆放环境。
+2. 看不清的项写入“不确定项”，最多请用户补一张特写；仍不足时写“无法判断”。
+3. 图片只用于当次对话，不保存、不上传、不建库。
+4. 真伪问题转 D1 判据，燃烧或养护问题转 D2，风味记录留在 D3。图片不支撑价格、渠道或真伪结论。
+5. 用 `templates/visual-observation.md` 输出，字段为来源、可见事实、不确定项、建议补图、路由。
+
 ## 加载清单
 - `references/knowledge/05-tasting.md`：品吸方法、风味词、燃烧问题
 - `references/knowledge/10-pairing.md`：酒食与场景搭配
@@ -21,7 +31,7 @@
 - `references/methods/m0-08-tasting-methodology.md`：品鉴方法
 - `references/methods/m0-02-evidence-grading.md`：证据等级
 - `data/flavor-data.json`、`data/pairing-matrix.json`
-- `templates/tasting-record-card.md`、`templates/pairing-table.md`、`templates/flavor-wheel.md`
+- `templates/tasting-record-card.md`、`templates/pairing-table.md`、`templates/flavor-wheel.md`、`templates/visual-observation.md`
 
 ## 不加载
 - 购买链接、养护设备采购、投资收益、门店促销文案。

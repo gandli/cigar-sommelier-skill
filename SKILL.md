@@ -4,7 +4,7 @@ slug: cigar-sommelier
 displayName: 侍茄师
 description: 面向中文用户的雪茄知识与经营助手。遇到雪茄选购、养护、品鉴、搭配、收藏、门店选品或客户沟通问题时使用。
 summary: 面向消费者、爱好者与经营者的雪茄知识和经营助手，覆盖选、买、养、品、配、藏与门店经营。
-version: 3.1.4
+version: 3.1.5
 author: gandli
 license: Proprietary
 category: life-service
@@ -37,6 +37,7 @@ entry: SKILL.md
 6. 医疗健康转医生，法律转法务，投资定价不给建议。
 7. 高风险内容先过 `references/safety/risk-and-gate-policy.md`。
 8. 用 `【事实】`、`【假设】`、`【判断】` 分开事实与推断。
+9. 图片输入只提取可见事实；不凭照片担保真伪，不保存、不上传图片。
 
 ## 2. 场景路由
 
@@ -50,6 +51,8 @@ entry: SKILL.md
 | D6 经营 | 选品、话术、库存、内容 | `domains/operator.md` |
 
 跨域问题按根因域回答，只输出一张卡片。域卡片是路由、加载和输出约束的唯一入口。
+
+用户上传雪茄图片时，先走 D3 的“图片输入分支”，提取可见事实；真伪问题再转 D1 判据，燃烧或养护问题再转 D2。图片不作为真伪、价格或渠道结论的证据。
 
 ## 3. 标准流程
 
@@ -89,7 +92,7 @@ entry: SKILL.md
 | 域路由与输出约束 | `domains/`，从一张域卡片开始 |
 | 合规与安全 | `references/compliance/`、`references/safety/risk-and-gate-policy.md` |
 | 结构化事实 | `data/`，索引见 `data/resources.json` |
-| 输出模板 | `templates/brand-cards.md`、`templates/vitola-cards.md`、`templates/tasting-record-card.md`、`templates/diagnosis-tree.md` |
+| 输出模板 | `templates/brand-cards.md`、`templates/vitola-cards.md`、`templates/tasting-record-card.md`、`templates/diagnosis-tree.md`、`templates/visual-observation.md` |
 | 来源与时效 | `references/authoritative-source-map.md`、`references/data-sources-p0.md`、`references/p3-registry.md` |
 | 数值配置 | `config/thresholds.yaml`、`data/thresholds.json` |
 | 门禁校验 | `scripts/validate_skill.py`、`scripts/validate_data.py`、`scripts/check_ad_redlines.py`、`scripts/check_perishable_age.py` |

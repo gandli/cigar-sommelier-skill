@@ -7,7 +7,7 @@
   python3 tests/test_gates.py           # 运行全部用例
   python3 tests/test_gates.py --json
 
-覆盖 10 组断言：
+覆盖 11 组断言：
   A 遗留问题清零
   B 场景域联动
   C 知识模块元信息
@@ -18,6 +18,7 @@
   H 负例验证
   I 引用完整性
   J 资源索引与导出能力
+  K 图片判读能力
 """
 
 import json
@@ -231,6 +232,7 @@ def group_h():
         import importlib.util
         spec = importlib.util.spec_from_file_location(
             "car", os.path.join(PKG, "scripts/check_ad_redlines.py"))
+        assert spec is not None and spec.loader is not None
         car = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(car)
 
@@ -295,6 +297,7 @@ def group_i():
 # ── J 资源索引与导出能力 ───────────────────────────────────
 def group_j():
     import json as _j
+    d = {}
     rp = os.path.join(PKG, "data/resources.json")
     if os.path.isfile(rp):
         try:
@@ -318,7 +321,7 @@ def group_j():
          len(wired) >= 4, f"{len(wired)}/{len(cards)}")
 
     case("J-05", "J", "资源索引含说明",
-         bool(d.get("note")) if 'd' in locals() else False, "")
+         bool(d.get("note")), "")
 
     try:
         import subprocess
@@ -344,10 +347,28 @@ def group_j():
          (vers[0] or "x") in read("README.md"), "")
 
 
+def group_k():
+    taste = read("domains/taste-pair.md")
+    skill = read("SKILL.md")
+    card = read("templates/visual-observation.md")
+    registry = read("references/p3-registry.md")
+
+    case("K-01", "K", "D3 含图片输入分支",
+         "## 图片输入分支" in taste and "可见事实" in taste
+         and "不保存" in taste, "")
+    case("K-02", "K", "图片观察卡字段齐全",
+         all(k in card for k in ["来源", "可见事实", "不确定项",
+                                 "建议补图", "路由"]) and "担保" not in card, "")
+    case("K-03", "K", "入口声明图片路由与边界",
+         "图片" in skill and "不凭照片担保真伪" in skill, "")
+    case("K-04", "K", "图像登记项指向现役流程",
+         "m3-01" not in registry and "domains/taste-pair.md" in registry, "")
+
+
 def main():
     group_a(); group_b(); group_c(); group_d()
     group_e(); group_f(); group_g(); group_h()
-    group_i(); group_j()
+    group_i(); group_j(); group_k()
 
     passed = sum(1 for r in RESULTS if r["ok"])
     total = len(RESULTS)

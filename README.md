@@ -22,7 +22,9 @@ SkillHub：[侍茄师](https://skillhub.cn/skills/indiv-gandli/cigar-sommelier) 
 
 > “门店做一版入门到收藏的分层选品话术。”
 
-六个问题对应六条线：**选与买 / 养与救 / 品与配 / 认与知 / 藏与值 / 经营**。
+> “这张品鉴照片里的茄衣和燃烧线怎么样？帮我补记录。”
+
+七个入口对应六条线：**选与买 / 养与救 / 品与配 / 认与知 / 藏与值 / 经营**。图片问题先走 D3 的“图片输入分支”，只提取可见事实，不凭照片定真伪。
 
 ## 它怎么想
 
@@ -69,8 +71,8 @@ SkillHub：[侍茄师](https://skillhub.cn/skills/indiv-gandli/cigar-sommelier) 
 | `python3 scripts/check_ad_redlines.py` | 广告红线扫描 |
 | `python3 scripts/check_perishable_age.py` | 易腐信息超期检查 |
 | `python3 scripts/build_index.py` | 重建 `data/resources.json` |
-| `python3 tests/test_gates.py` | 51 条门禁断言 |
+| `python3 tests/test_gates.py` | 全量门禁断言 |
 
-`main` 分支每次推送触发 `.github/workflows/publish.yml`：先 dry-run，再发布到 SkillHub。首次使用需在仓库 Secrets 配置 `SKILLHUB_API_KEY`；未配置则跳过。更新时递增 `SKILL.md`、`_meta.json`、`package.json` 三处 `version`，重建资源索引，并同步 README 页脚与 hero 角标。名称保持 `侍茄师`，slug 固定 `cigar-sommelier`。
+`main` 分支每次推送触发 `.github/workflows/publish.yml`：先跑五道门禁，再 dry-run，再发布到 SkillHub。首次使用需在仓库 Secrets 配置 `SKILLHUB_API_KEY`；未配置则跳过。更新时递增 `SKILL.md`、`_meta.json`、`package.json` 三处 `version`，重建资源索引，并同步 README 页脚与 hero 角标。名称保持 `侍茄师`，slug 固定 `cigar-sommelier`。
 
-许可 Proprietary · 作者 gandli · 版本 3.1.4
+许可 Proprietary · 作者 gandli · 版本 3.1.5
