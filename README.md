@@ -60,6 +60,10 @@ SkillHub：[侍茄师](https://skillhub.cn/skills/indiv-gandli/cigar-sommelier) 
 - 价格、法规、来源都要带基准日和来源等级。
 - 结论分【事实】【假设】【判断】；不确定就说不确定。
 
+## 项目结构
+
+`domains/` 场景域卡片；`references/` 事实、方法与合规支撑；`templates/` 输出模板；`data/` 结构化数据与索引；`scripts/` 本地门禁；`tests/` 自动化测试；`.github/workflows/publish.yml` 自动发布。
+
 ## 证据与维护
 
 答案来自 `references/`、`data/` 和 `templates/`，每次回答受 `config/thresholds.yaml` 与安全策略约束。资源索引由脚本生成，不手写。
@@ -75,4 +79,4 @@ SkillHub：[侍茄师](https://skillhub.cn/skills/indiv-gandli/cigar-sommelier) 
 
 `main` 分支每次推送触发 `.github/workflows/publish.yml`：先跑五道门禁，再 dry-run，再发布到 SkillHub。首次使用需在仓库 Secrets 配置 `SKILLHUB_API_KEY`；未配置则跳过。更新时递增 `SKILL.md`、`_meta.json`、`package.json` 三处 `version`，重建资源索引，并同步 README 页脚与 hero 角标。名称保持 `侍茄师`，slug 固定 `cigar-sommelier`。
 
-许可 Proprietary · 作者 gandli · 版本 3.1.6
+许可 MIT · 作者 gandli · 版本 3.1.7

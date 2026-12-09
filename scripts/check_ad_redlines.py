@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 广告红线扫描器（纯标准库）
 
@@ -29,7 +28,7 @@ DRAFT_PATHS = [
 
 # 红线规则: (规则ID, 描述, 正则)
 RULES = [
-    ("AR-01", "疑似购物链接", re.compile(r"https?://[^\s)]*(?:buy|shop|cart|goods|item|detail)[^\s)]*", re.I)),
+    ("AR-01", "疑似购物链接", re.compile(r"https?://[^\s)]*(?:buy|shop|cart|goods|item|detail)[^\s)]*", re.IGNORECASE)),
     ("AR-02", "购买方式表述", re.compile(r"(?:扫码|立即购买|点击购买|私信购买|下单|微店|小店|购物车)")),
     ("AR-03", "团购或优惠入口", re.compile(r"(?:团购链接|优惠券|券码|限时优惠|领券|拼团)")),
     ("AR-04", "商家联系方式", re.compile(r"(?:微信号|加微信|联系电话|经销商电话|客服电话)\s*[:：]")),
@@ -94,8 +93,13 @@ def main():
         for rel in DRAFT_PATHS:
             p = os.path.join(PKG_ROOT, rel)
             if os.path.isfile(p):
-                with open(p, "r", encoding="utf-8") as f:
-                    s.scan_text(rel, f.read())
+                try:
+                    with open(p, "r", encoding="utf-8") as f:
+                        s.scan_text(rel, f.read())
+                except OSError as exc:
+                    s.hits.append({"file": rel, "line": 0, "rule": "IO-01",
+                                   "desc": "文件不可读", "match": str(exc)[:40],
+                                   "text": rel})
 
     out = {"hits": len(s.hits), "passed": s.ok, "items": s.hits}
     if args.json:
@@ -107,11 +111,12 @@ def main():
         if s.ok:
             print("✅ 未发现红线命中")
         for h in s.hits:
-            print("❌ [%s] %s:%d  %s" % (h["rule"], h["file"], h["line"], h["desc"]))
-            print("   命中: %s" % h["match"])
-            print("   原文: %s" % h["text"])
+            print(f'❌ [{h["rule"]}] {h["file"]}:{h["line"]}  {h["desc"]}')
+            print(f'   命中: {h["match"]}')
+            print(f'   原文: {h["text"]}')
         print("-" * 56)
-        print("命中: %d  结果: %s" % (len(s.hits), "通过" if s.ok else "未通过"))
+        status = "通过" if s.ok else "未通过"
+        print(f"命中: {len(s.hits)}  结果: {status}")
 
     return 0 if s.ok else 1
 

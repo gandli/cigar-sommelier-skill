@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 易腐信息超期检查器（纯标准库）
 
@@ -62,8 +61,13 @@ def main():
             records.append({"file": rel, "basis_date": None, "age_days": None,
                             "status": "missing", "expired": True})
             continue
-        with open(p, "r", encoding="utf-8") as f:
-            dates = find_dates(f.read())
+        try:
+            with open(p, "r", encoding="utf-8") as f:
+                dates = find_dates(f.read())
+        except OSError as exc:
+            records.append({"file": rel, "basis_date": None, "age_days": None,
+                            "status": f"unreadable: {exc}"[:40], "expired": True})
+            continue
         # 取该文件中的最新日期作为基准日
         bd = max(dates) if dates else None
         if bd is None:
@@ -93,16 +97,16 @@ def main():
         print(json.dumps(out, ensure_ascii=False, indent=2))
     else:
         print("=" * 60)
-        print("易腐信息超期检查（复核周期 %d 天）" % REVIEW_CYCLE_DAYS)
-        print("检查日: %s  最旧基准日: %s" % (out["today"], out["oldest_basis_date"]))
+        print(f"易腐信息超期检查（复核周期 {REVIEW_CYCLE_DAYS} 天）")
+        print(f'检查日: {out["today"]}  最旧基准日: {out["oldest_basis_date"]}')
         print("=" * 60)
         for r in records:
             if r["status"] == "ok":
-                print("✅ %-58s %s (%d 天)" % (r["file"], r["basis_date"], r["age_days"]))
+                print(f'✅ {r["file"]:<58} {r["basis_date"]} ({r["age_days"]} 天)')
             elif r["status"] == "expired":
-                print("❌ %-58s %s (%d 天，已超期)" % (r["file"], r["basis_date"], r["age_days"]))
+                print(f'❌ {r["file"]:<58} {r["basis_date"]} ({r["age_days"]} 天，已超期)')
             else:
-                print("❌ %-58s %s" % (r["file"], r["status"]))
+                print(f'❌ {r["file"]:<58} {r["status"]}')
         print("-" * 60)
         print("结果: %s" % ("通过" if out["passed"] else "需复核"))
 

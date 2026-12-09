@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 门禁自动化测试（纯标准库，零依赖）
 
@@ -42,7 +41,7 @@ def read(rel):
     try:
         with open(p, encoding="utf-8") as f:
             return f.read()
-    except Exception:
+    except OSError:
         return ""
 
 
@@ -50,7 +49,9 @@ def walk(rel=""):
     root = os.path.join(PKG, rel) if rel else PKG
     out = []
     for r, d, fs in os.walk(root):
-        d[:] = [x for x in d if x not in (".git", "__pycache__")]
+        d[:] = [x for x in d
+                if x not in (".git", "__pycache__", ".ruff_cache",
+                             ".pytest_cache", ".mypy_cache")]
         for f in fs:
             if f == ".git" or f.endswith(".pyc"):
                 continue
@@ -137,12 +138,13 @@ def group_d():
     fj = os.path.join(data_dir, "flavor-data.json")
     if os.path.isfile(fj):
         try:
-            d = json.load(open(fj, encoding="utf-8"))
+            with open(fj, encoding="utf-8") as fh:
+                d = json.load(fh)
             terms = [t["zh"] for c in d["categories"].values() for t in c["terms"]]
             md = read("templates/flavor-wheel.md")
             miss = [t for t in terms if t not in md]
             case("D-02", "D", "风味轮双源一致", len(miss) == 0, f"缺 {len(miss)}")
-        except Exception as e:
+        except (OSError, json.JSONDecodeError, KeyError, TypeError) as e:
             case("D-02", "D", "风味轮双源一致", False, str(e)[:40])
     else:
         case("D-02", "D", "风味轮数据文件存在", False, "缺 flavor-data.json")
@@ -151,8 +153,9 @@ def group_d():
     bad = []
     for j in jsons:
         try:
-            json.load(open(os.path.join(data_dir, j), encoding="utf-8"))
-        except Exception:
+            with open(os.path.join(data_dir, j), encoding="utf-8") as fh:
+                json.load(fh)
+        except (OSError, json.JSONDecodeError):
             bad.append(j)
     case("D-03", "D", "全部数据文件 JSON 可解析", len(bad) == 0, f"坏 {bad}")
 
@@ -183,7 +186,7 @@ def group_e():
 
 # ── F 结构完整性 ───────────────────────────────────────────
 def group_f():
-    must = ["SKILL.md", "README.md", "_meta.json",
+    must = ["SKILL.md", "README.md", "LICENSE.md", "_meta.json",
             "package.json", "domains/select-buy.md",
             "references/compliance/legal-boundaries.md",
             "references/safety/risk-and-gate-policy.md",
@@ -206,6 +209,7 @@ def group_f():
     case("F-05", "F", "frontmatter 字段齐全", len(miss_f) == 0, f"缺 {miss_f}")
 
     case("F-06", "F", "author 为 gandli", "gandli" in fm, "")
+    case("F-07", "F", "许可为 MIT", "license: MIT" in fm, "")
 
 
 # ── G 模板必填区 ───────────────────────────────────────────
@@ -247,7 +251,7 @@ def group_h():
         sc3 = car.Scan()
         sc3.scan_text("<t>", "禁止使用购买链接，本稿无购物链接")
         case("H-03", "H", "正例：合规表述不误报", len(sc3.hits) == 0, f"{len(sc3.hits)} 命中")
-    except Exception as e:
+    except (OSError, ValueError, KeyError, TypeError) as e:
         for i in (1, 2, 3):
             case(f"H-0{i}", "H", "负例验证", False, str(e)[:40])
 
@@ -301,10 +305,11 @@ def group_j():
     rp = os.path.join(PKG, "data/resources.json")
     if os.path.isfile(rp):
         try:
-            d = _j.load(open(rp, encoding="utf-8"))
+            with open(rp, encoding="utf-8") as fh:
+                d = _j.load(fh)
             case("J-01", "J", "resources.json 已生成且 ≥50 条",
                  len(d.get("items", [])) >= 50, f"{len(d.get('items', []))} 条")
-        except Exception as e:
+        except (OSError, _j.JSONDecodeError) as e:
             case("J-01", "J", "resources.json 可解析", False, str(e)[:40])
     else:
         case("J-01", "J", "resources.json 存在", False, "缺失")
@@ -323,12 +328,12 @@ def group_j():
     case("J-05", "J", "资源索引含说明",
          bool(d.get("note")), "")
 
+    import subprocess
     try:
-        import subprocess
         r = subprocess.run([sys.executable, os.path.join(PKG, "scripts/build_index.py"), "--check"],
-                           capture_output=True, text=True, cwd=PKG)
+                           capture_output=True, text=True, cwd=PKG, check=False)
         case("J-06", "J", "资源索引无漂移", r.returncode == 0, f"rc={r.returncode}")
-    except Exception as e:
+    except (OSError, subprocess.SubprocessError) as e:
         case("J-06", "J", "资源索引无漂移", False, str(e)[:40])
 
     # 版本一致性（含 README）

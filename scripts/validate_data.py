@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 数据文件校验器（纯标准库，零依赖）
 
@@ -41,8 +40,9 @@ def load(name):
         err("R-X-0", f"文件不存在: {name}")
         return None
     try:
-        return json.load(open(p, encoding="utf-8"))
-    except Exception as e:
+        with open(p, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
         err("R-X-1", f"{name} JSON 解析失败: {e}")
         return None
 
@@ -63,10 +63,12 @@ def check_meta(name, d):
 
 def check_forbidden(name, d):
     blob = json.dumps(d, ensure_ascii=False)
-    if FORBIDDEN_PROFIT.search(blob):
-        err("R-X-5", f"{name} 含收益类词: {FORBIDDEN_PROFIT.search(blob).group()}")
-    if FORBIDDEN_ABS.search(blob):
-        err("R-X-6", f"{name} 含绝对化用语: {FORBIDDEN_ABS.search(blob).group()}")
+    profit = FORBIDDEN_PROFIT.search(blob)
+    if profit:
+        err("R-X-5", f"{name} 含收益类词: {profit.group()}")
+    absolute = FORBIDDEN_ABS.search(blob)
+    if absolute:
+        err("R-X-6", f"{name} 含绝对化用语: {absolute.group()}")
 
 
 # ── R-FW ──
@@ -98,10 +100,15 @@ def check_flavor(d):
     # 双源一致
     md_p = os.path.join(PKG, "templates/flavor-wheel.md")
     if os.path.isfile(md_p):
-        md = open(md_p, encoding="utf-8").read()
-        miss = [t for t in zh_all if t and t not in md]
-        if miss:
-            err("R-FW-4", f"flavor-wheel.md 缺词条: {miss[:5]}")
+        try:
+            with open(md_p, encoding="utf-8") as f:
+                md = f.read()
+        except OSError as e:
+            warn("R-FW-4", f"flavor-wheel.md 不可读，跳过双源校验: {e}")
+        else:
+            miss = [t for t in zh_all if t and t not in md]
+            if miss:
+                err("R-FW-4", f"flavor-wheel.md 缺词条: {miss[:5]}")
     else:
         warn("R-FW-4", "templates/flavor-wheel.md 不存在，跳过双源校验")
 

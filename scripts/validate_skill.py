@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 包级门禁校验器（纯标准库，零依赖）
 
@@ -36,7 +35,7 @@ REQUIRED_DIRS = [
     "tests", "data",
 ]
 REQUIRED_FILES = [
-    "SKILL.md", "README.md", "_meta.json", "package.json",
+    "SKILL.md", "README.md", "LICENSE.md", "_meta.json", "package.json",
     "references/authoritative-source-map.md",
     "references/data-sources-p0.md",
     "references/compliance/legal-boundaries.md",
@@ -71,7 +70,7 @@ def read(path):
     try:
         with open(path, "r", encoding="utf-8") as f:
             return f.read()
-    except Exception:
+    except OSError:
         return None
 
 
@@ -92,7 +91,9 @@ def parse_frontmatter(text):
 def walk_files():
     out = []
     for root, dirs, files in os.walk(PKG_ROOT):
-        dirs[:] = [d for d in dirs if d not in (".git", "__pycache__")]
+        dirs[:] = [d for d in dirs
+                   if d not in (".git", "__pycache__", ".ruff_cache",
+                               ".pytest_cache", ".mypy_cache")]
         for f in files:
             if f == ".git" or f.endswith(".pyc"):
                 continue
@@ -103,10 +104,10 @@ def walk_files():
 def check_structure(r):
     for d in REQUIRED_DIRS:
         if not os.path.isdir(os.path.join(PKG_ROOT, d)):
-            r.add("error", "S-01", "缺少必需目录: %s" % d)
+            r.add("error", "S-01", f"缺少必需目录: {d}")
     for f in REQUIRED_FILES:
         if not os.path.isfile(os.path.join(PKG_ROOT, f)):
-            r.add("error", "S-02", "缺少必需文件: %s" % f)
+            r.add("error", "S-02", f"缺少必需文件: {f}")
 
 
 def check_frontmatter(r):
@@ -120,7 +121,7 @@ def check_frontmatter(r):
         return {}
     for k in FM_FIELDS:
         if k not in fm or not fm[k]:
-            r.add("error", "F-03", "frontmatter 缺字段: %s" % k)
+            r.add("error", "F-03", f"frontmatter 缺字段: {k}")
     return fm
 
 
@@ -129,33 +130,32 @@ def check_version(r, fm):
     for path, key in [("_meta.json", "version"), ("package.json", "version")]:
         txt = read(os.path.join(PKG_ROOT, path))
         if txt is None:
-            r.add("error", "V-01", "%s 不可读" % path)
+            r.add("error", "V-01", f"{path} 不可读")
             continue
         try:
             data = json.loads(txt)
-        except Exception:
-            r.add("error", "V-02", "%s JSON 解析失败" % path)
+        except json.JSONDecodeError:
+            r.add("error", "V-02", f"{path} JSON 解析失败")
             continue
         if data.get(key) != v_skill:
-            r.add("error", "V-03", "%s 版本(%s) 与 SKILL.md(%s) 不一致"
-                  % (path, data.get(key), v_skill))
+            r.add("error", "V-03", f"{path} 版本({data.get(key)}) 与 SKILL.md({v_skill}) 不一致")
 
 
 def check_author(r, fm):
     if fm.get("author") != AUTHOR:
-        r.add("error", "A-01", "author 应为「%s」，实际为「%s」" % (AUTHOR, fm.get("author", "")))
+        r.add("error", "A-01", "author 应为「{}」，实际为「{}」".format(AUTHOR, fm.get("author", "")))
 
 
 def check_file_count(r, files):
     if len(files) > MAX_FILES:
-        r.add("error", "C-01", "文件总数 %d 超过上限 %d" % (len(files), MAX_FILES))
+        r.add("error", "C-01", f"文件总数 {len(files)} 超过上限 {MAX_FILES}")
 
 
 def check_pollution(r, files):
     for f in files:
         base = os.path.basename(f)
         if base == ".DS_Store" or "__MACOSX" in f:
-            r.add("error", "P-01", "污染文件: %s" % f)
+            r.add("error", "P-01", f"污染文件: {f}")
 
 
 def _abs_prefixes():
@@ -189,7 +189,7 @@ def check_paths(r, files):
             if m:
                 hit = m.group()
         if hit:
-            r.add("error", "P-02", "绝对路径泄露: %s (%s)" % (f, hit))
+            r.add("error", "P-02", f"绝对路径泄露: {f} ({hit})")
 
 
 def check_cross_refs(r, files):
@@ -203,7 +203,7 @@ def check_cross_refs(r, files):
         for m in pat.finditer(txt):
             ref = m.group(1)
             if ref not in known and not any(k.startswith(ref) for k in known):
-                r.add("warn", "X-01", "交叉引用不存在: %s -> %s" % (f, ref))
+                r.add("warn", "X-01", f"交叉引用不存在: {f} -> {ref}")
 
 
 def check_boundary(r):
@@ -216,18 +216,18 @@ def check_ad_redlines(r):
     txt = read(os.path.join(PKG_ROOT, "references/compliance/advertising-redlines.md")) or ""
     for kw in ["互联网广告管理办法", "禁止利用互联网发布烟草", "发布前合规提示"]:
         if kw not in txt:
-            r.add("error", "AD-01", "广告红线文件缺少关键内容: %s" % kw)
+            r.add("error", "AD-01", f"广告红线文件缺少关键内容: {kw}")
 
 
 def check_compliance(r):
     legal = read(os.path.join(PKG_ROOT, "references/compliance/legal-boundaries.md")) or ""
     for kw in ["烟草专卖法", "第四十条第二款", "未成年人"]:
         if kw not in legal:
-            r.add("error", "CP-01", "法规文件缺少关键内容: %s" % kw)
+            r.add("error", "CP-01", f"法规文件缺少关键内容: {kw}")
     gate = read(os.path.join(PKG_ROOT, "references/safety/risk-and-gate-policy.md")) or ""
     for kw in ["R0", "R1", "R2", "R3"]:
         if kw not in gate:
-            r.add("error", "CP-02", "安全闸门缺少分级: %s" % kw)
+            r.add("error", "CP-02", f"安全闸门缺少分级: {kw}")
 
 
 def check_config(r):
@@ -237,9 +237,9 @@ def check_config(r):
         return
     for kw in ["temperature", "humidity", "range_ideal", "basis_date"]:
         if kw not in txt:
-            r.add("error", "CF-02", "配置缺少字段: %s" % kw)
+            r.add("error", "CF-02", f"配置缺少字段: {kw}")
     if PACKAGE_BASIS_DATE not in txt:
-        r.add("warn", "CF-03", "配置基准日非当前基准日 %s" % PACKAGE_BASIS_DATE)
+        r.add("warn", "CF-03", f"配置基准日非当前基准日 {PACKAGE_BASIS_DATE}")
 
 
 def check_methods(r, files):
@@ -249,7 +249,7 @@ def check_methods(r, files):
     pat = re.compile(r"^references/methods/m[0-3]-\d{2}-[a-z0-9\-]+\.md$")
     for m in methods:
         if not pat.match(m):
-            r.add("warn", "M-02", "方法论命名不符规范: %s" % m)
+            r.add("warn", "M-02", f"方法论命名不符规范: {m}")
 
 
 def check_domain_wiring(r, files):
@@ -287,7 +287,7 @@ def check_index_export(r, files):
     txt = read(os.path.join(PKG_ROOT, "data", "resources.json")) or ""
     try:
         data = json.loads(txt)
-    except Exception as exc:
+    except json.JSONDecodeError as exc:
         r.add("error", "W-06", f"资源索引不可解析: {exc}")
         return
     if len(data.get("items", [])) < 50:
@@ -332,16 +332,16 @@ def main():
         print(json.dumps(out, ensure_ascii=False, indent=2))
     else:
         print("=" * 56)
-        print("包级门禁校验: cigar-sommelier v%s" % out["version"])
-        print("文件总数: %d / %d" % (out["file_count"], MAX_FILES))
+        print(f'包级门禁校验: cigar-sommelier v{out["version"]}')
+        print(f"文件总数: {out['file_count']} / {MAX_FILES}")
         print("=" * 56)
         if not r.items:
             print("✅ 全部检查通过")
         for it in r.items:
             icon = "❌" if it["level"] == "error" else "⚠️ "
-            print("%s [%s] %s" % (icon, it["code"], it["message"]))
+            print("{} [{}] {}".format(icon, it["code"], it["message"]))
         print("-" * 56)
-        print("error: %d  warn: %d" % (out["errors"], out["warnings"]))
+        print(f'error: {out["errors"]}  warn: {out["warnings"]}')
         print("结果: %s" % ("通过" if r.ok else "未通过"))
 
     return 0 if r.ok else 1

@@ -26,10 +26,13 @@ MAP = [
 
 def version():
     """Read the published version from SKILL.md, the single source of truth."""
-    with open(os.path.join(PKG, "SKILL.md"), encoding="utf-8") as f:
-        for line in f:
-            if line.startswith("version:"):
-                return line.split(":", 1)[1].strip().strip('"').strip("'")
+    try:
+        with open(os.path.join(PKG, "SKILL.md"), encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("version:"):
+                    return line.split(":", 1)[1].strip().strip('"').strip("'")
+    except OSError as exc:
+        raise ValueError("SKILL.md 不可读") from exc
     raise ValueError("SKILL.md 缺少 version 字段")
 
 
@@ -41,7 +44,7 @@ def describe(rel):
         return "技能入口", "路由、红线与按需读取索引"
     if rel == "README.md":
         return "说明文档", "能力、边界与维护方式"
-    if rel == "LICENSE":
+    if rel in ("LICENSE", "LICENSE.md"):
         return "许可", "使用许可声明"
     if rel == "_meta.json":
         return "元数据", "包元数据"
@@ -55,7 +58,9 @@ def describe(rel):
 def collect():
     out = []
     for root, dirs, files in os.walk(PKG):
-        dirs[:] = [d for d in dirs if d not in (".git", "__pycache__")]
+        dirs[:] = [d for d in dirs
+                   if d not in (".git", "__pycache__", ".ruff_cache",
+                               ".pytest_cache", ".mypy_cache")]
         for name in sorted(files):
             rel = os.path.relpath(os.path.join(root, name), PKG).replace(os.sep, "/")
             if name == ".git" or rel.endswith((".pyc", ".artifact.json")):
@@ -85,7 +90,7 @@ def main():
         try:
             with open(INDEX, encoding="utf-8") as f:
                 got = json.load(f)
-        except Exception as exc:
+        except (OSError, ValueError, TypeError) as exc:
             print(f"资源索引不可读: {exc}")
             return 1
         if got != want:
