@@ -1,6 +1,6 @@
 {
   "name": "cigar-sommelier",
-  "version": "3.1.10",
+  "version": "3.1.11",
   "description": "侍茄师——面向中文用户的雪茄知识与生活方式助手，按场景域组织，含合规护栏与验证体系",
   "author": "gandli",
   "license": "Apache-2.0",

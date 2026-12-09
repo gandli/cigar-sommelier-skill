@@ -56,7 +56,9 @@ SkillHub：[侍茄师](https://skillhub.cn/skills/indiv-gandli/cigar-sommelier) 
 
 - 不提供购买链接、代购、带货或联系方式。
 - 不预测收益，不做投资建议，不给保证性真伪结论。
-- 不给医疗建议，不面向未成年人或校园场景。
+- 不给医疗建议，不面向未成年人或校园场景；涉及健康或新手时说明吸烟有害健康。
+- 输出标明 AI 整理；监管主题另附不构成专业意见的边界提示。
+- 输入可能由运行平台转发给第三方模型服务；技能本身不保存、不再分发、不跨用户合并。不要提交敏感个人信息或可识别客户数据。
 - 价格、法规、来源都要带基准日和来源等级。
 - 结论分【事实】【假设】【判断】；不确定就说不确定。
 
@@ -79,4 +81,4 @@ SkillHub：[侍茄师](https://skillhub.cn/skills/indiv-gandli/cigar-sommelier) 
 
 `main` 分支每次推送触发 `.github/workflows/publish.yml`：先跑五道门禁，再 dry-run，再发布到 SkillHub。首次使用需在仓库 Secrets 配置 `SKILLHUB_API_KEY`；未配置则跳过。更新时递增 `SKILL.md`、`_meta.json`、`package.json` 三处 `version`，重建资源索引，并同步 README 页脚与 hero 角标。名称保持 `侍茄师`，slug 固定 `cigar-sommelier`。
 
-许可 Apache-2.0 · 作者 gandli · 版本 3.1.10
+许可 Apache-2.0 · 作者 gandli · 版本 3.1.11
