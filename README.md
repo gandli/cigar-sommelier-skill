@@ -79,4 +79,4 @@ SkillHub：[侍茄师](https://skillhub.cn/skills/indiv-gandli/cigar-sommelier) 
 
 `main` 分支每次推送触发 `.github/workflows/publish.yml`：先跑五道门禁，再 dry-run，再发布到 SkillHub。首次使用需在仓库 Secrets 配置 `SKILLHUB_API_KEY`；未配置则跳过。更新时递增 `SKILL.md`、`_meta.json`、`package.json` 三处 `version`，重建资源索引，并同步 README 页脚与 hero 角标。名称保持 `侍茄师`，slug 固定 `cigar-sommelier`。
 
-许可 Apache-2.0 · 作者 gandli · 版本 3.1.9
+许可 Apache-2.0 · 作者 gandli · 版本 3.1.10
