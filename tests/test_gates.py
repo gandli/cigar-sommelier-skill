@@ -49,8 +49,10 @@ def walk(rel=""):
     root = os.path.join(PKG, rel) if rel else PKG
     out = []
     for r, d, fs in os.walk(root):
-        d[:] = [x for x in d if x != ".git"]
+        d[:] = [x for x in d if x not in (".git", "__pycache__")]
         for f in fs:
+            if f == ".git" or f.endswith(".pyc"):
+                continue
             out.append(os.path.relpath(os.path.join(r, f), PKG))
     return sorted(out)
 
@@ -279,7 +281,7 @@ def group_i():
                                    "tasting-record-card.md", "diagnosis-tree.md"]), "")
 
     case("I-08", "I", "门禁脚本齐全",
-         all(os.path.isfile(s) for s in ["scripts/validate_skill.py",
+         all(os.path.isfile(os.path.join(PKG, s)) for s in ["scripts/validate_skill.py",
                                         "scripts/validate_data.py",
                                         "scripts/check_ad_redlines.py",
                                         "scripts/check_perishable_age.py",

@@ -50,7 +50,7 @@ def collect():
         dirs[:] = [d for d in dirs if d not in (".git", "__pycache__")]
         for name in sorted(files):
             rel = os.path.relpath(os.path.join(root, name), PKG).replace(os.sep, "/")
-            if rel.endswith((".pyc", ".artifact.json")):
+            if name == ".git" or rel.endswith((".pyc", ".artifact.json")):
                 continue
             layer, purpose = describe(rel)
             out.append({"path": rel, "layer": layer, "purpose": purpose})
