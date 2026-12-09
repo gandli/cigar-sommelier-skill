@@ -1,0 +1,444 @@
+{
+  "version": "3.1.0",
+  "basisDate": "2026-10-19",
+  "source": "SKILL.md",
+  "mirror": "README.md",
+  "note": "资源登记表：列出包内全部可引用资源与其入口，供检索与索引校验使用。",
+  "items": [
+    {
+      "path": "assets/collection-path/index.html",
+      "layer": "可视化资产",
+      "purpose": "交互工具，支持导出"
+    },
+    {
+      "path": "assets/diagnosis-tree/index.html",
+      "layer": "可视化资产",
+      "purpose": "交互工具，支持导出"
+    },
+    {
+      "path": "assets/flavor-wheel/flavor-data.json",
+      "layer": "可视化资产",
+      "purpose": "交互工具，支持导出"
+    },
+    {
+      "path": "assets/flavor-wheel/index.html",
+      "layer": "可视化资产",
+      "purpose": "交互工具，支持导出"
+    },
+    {
+      "path": "assets/pairing-matrix/index.html",
+      "layer": "可视化资产",
+      "purpose": "交互工具，支持导出"
+    },
+    {
+      "path": "assets/storage-timeline/index.html",
+      "layer": "可视化资产",
+      "purpose": "交互工具，支持导出"
+    },
+    {
+      "path": "config/thresholds.yaml",
+      "layer": "配置",
+      "purpose": "数值唯一源"
+    },
+    {
+      "path": "data/SCHEMA.md",
+      "layer": "结构化数据",
+      "purpose": "机器可读权威数据"
+    },
+    {
+      "path": "data/brands.json",
+      "layer": "结构化数据",
+      "purpose": "机器可读权威数据"
+    },
+    {
+      "path": "data/diagnosis-tree.json",
+      "layer": "结构化数据",
+      "purpose": "机器可读权威数据"
+    },
+    {
+      "path": "data/flavor-data.json",
+      "layer": "结构化数据",
+      "purpose": "机器可读权威数据"
+    },
+    {
+      "path": "data/pairing-matrix.json",
+      "layer": "结构化数据",
+      "purpose": "机器可读权威数据"
+    },
+    {
+      "path": "data/thresholds.json",
+      "layer": "结构化数据",
+      "purpose": "机器可读权威数据"
+    },
+    {
+      "path": "data/vitolas.json",
+      "layer": "结构化数据",
+      "purpose": "机器可读权威数据"
+    },
+    {
+      "path": "prompts/_shared-constraints.md",
+      "layer": "提示词",
+      "purpose": "输出约束与角色定义"
+    },
+    {
+      "path": "prompts/d1-select-buy.md",
+      "layer": "提示词",
+      "purpose": "输出约束与角色定义"
+    },
+    {
+      "path": "prompts/d2-store-fix.md",
+      "layer": "提示词",
+      "purpose": "输出约束与角色定义"
+    },
+    {
+      "path": "prompts/d3-taste-pair.md",
+      "layer": "提示词",
+      "purpose": "输出约束与角色定义"
+    },
+    {
+      "path": "prompts/d4-learn-social.md",
+      "layer": "提示词",
+      "purpose": "输出约束与角色定义"
+    },
+    {
+      "path": "prompts/d5-collect-invest.md",
+      "layer": "提示词",
+      "purpose": "输出约束与角色定义"
+    },
+    {
+      "path": "prompts/d6-content-reuse.md",
+      "layer": "提示词",
+      "purpose": "输出约束与角色定义"
+    },
+    {
+      "path": "references/compliance/advertising-redlines.md",
+      "layer": "合规护栏",
+      "purpose": "红线与法规依据"
+    },
+    {
+      "path": "references/compliance/commercial-data-boundaries.md",
+      "layer": "合规护栏",
+      "purpose": "红线与法规依据"
+    },
+    {
+      "path": "references/compliance/legal-boundaries.md",
+      "layer": "合规护栏",
+      "purpose": "红线与法规依据"
+    },
+    {
+      "path": "references/knowledge/01-fundamentals.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/02-regions.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/03-craftsmanship.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/04-brands.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/05-tasting.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/06-storage-care.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/07-accessories.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/08-etiquette-culture.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/09-collection-investment.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/10-pairing.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/11-buying-guide.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/12-glossary.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/13-misconceptions.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/14-cigar-science.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/16-china-regulatory-system.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/knowledge/17-venues-and-visits.md",
+      "layer": "知识模块",
+      "purpose": "workflow 按需加载"
+    },
+    {
+      "path": "references/methods/m0-02-evidence-grading.md",
+      "layer": "方法论",
+      "purpose": "方法文件，含判断规则"
+    },
+    {
+      "path": "references/methods/m0-03-selection-pregate.md",
+      "layer": "方法论",
+      "purpose": "方法文件，含判断规则"
+    },
+    {
+      "path": "references/methods/m0-04-defect-diagnosis.md",
+      "layer": "方法论",
+      "purpose": "方法文件，含判断规则"
+    },
+    {
+      "path": "references/methods/m0-05-parameterization.md",
+      "layer": "方法论",
+      "purpose": "方法文件，含判断规则"
+    },
+    {
+      "path": "references/methods/m0-08-tasting-methodology.md",
+      "layer": "方法论",
+      "purpose": "方法文件，含判断规则"
+    },
+    {
+      "path": "references/methods/m1-01-cross-spirit-structure.md",
+      "layer": "方法论",
+      "purpose": "方法文件，含判断规则"
+    },
+    {
+      "path": "references/methods/m1-02-authenticity-checklist.md",
+      "layer": "方法论",
+      "purpose": "方法文件，含判断规则"
+    },
+    {
+      "path": "references/methods/m1-03-price-scope.md",
+      "layer": "方法论",
+      "purpose": "方法文件，含判断规则"
+    },
+    {
+      "path": "references/methods/m1-04-award-evidence-levels.md",
+      "layer": "方法论",
+      "purpose": "方法文件，含判断规则"
+    },
+    {
+      "path": "references/methods/m1-05-anti-recommendation.md",
+      "layer": "方法论",
+      "purpose": "方法文件，含判断规则"
+    },
+    {
+      "path": "references/methods/m3-01-label-recognition.md",
+      "layer": "方法论",
+      "purpose": "方法文件，含判断规则"
+    },
+    {
+      "path": "references/methods/m3-02-blindtasting-to-review.md",
+      "layer": "方法论",
+      "purpose": "方法文件，含判断规则"
+    },
+    {
+      "path": "references/methods/m3-03-cellar-ledger.md",
+      "layer": "方法论",
+      "purpose": "方法文件，含判断规则"
+    },
+    {
+      "path": "references/safety/risk-and-gate-policy.md",
+      "layer": "安全闸门",
+      "purpose": "风险分级与前置闸门"
+    },
+    {
+      "path": "scripts/build_assets.py",
+      "layer": "校验脚本",
+      "purpose": "门禁与审核自动化"
+    },
+    {
+      "path": "scripts/check_ad_redlines.py",
+      "layer": "校验脚本",
+      "purpose": "门禁与审核自动化"
+    },
+    {
+      "path": "scripts/check_perishable_age.py",
+      "layer": "校验脚本",
+      "purpose": "门禁与审核自动化"
+    },
+    {
+      "path": "scripts/validate_data.py",
+      "layer": "校验脚本",
+      "purpose": "门禁与审核自动化"
+    },
+    {
+      "path": "scripts/validate_skill.py",
+      "layer": "校验脚本",
+      "purpose": "门禁与审核自动化"
+    },
+    {
+      "path": "templates/brand-cards.md",
+      "layer": "输出模板",
+      "purpose": "结构化交付形态"
+    },
+    {
+      "path": "templates/collection-path.md",
+      "layer": "输出模板",
+      "purpose": "结构化交付形态"
+    },
+    {
+      "path": "templates/content-draft.md",
+      "layer": "输出模板",
+      "purpose": "结构化交付形态"
+    },
+    {
+      "path": "templates/content-outline.md",
+      "layer": "输出模板",
+      "purpose": "结构化交付形态"
+    },
+    {
+      "path": "templates/diagnosis-tree.md",
+      "layer": "输出模板",
+      "purpose": "结构化交付形态"
+    },
+    {
+      "path": "templates/diagnostic-card.md",
+      "layer": "输出模板",
+      "purpose": "结构化交付形态"
+    },
+    {
+      "path": "templates/flavor-wheel.md",
+      "layer": "输出模板",
+      "purpose": "结构化交付形态"
+    },
+    {
+      "path": "templates/pairing-table.md",
+      "layer": "输出模板",
+      "purpose": "结构化交付形态"
+    },
+    {
+      "path": "templates/recommendation-table.md",
+      "layer": "输出模板",
+      "purpose": "结构化交付形态"
+    },
+    {
+      "path": "templates/storage-plan.md",
+      "layer": "输出模板",
+      "purpose": "结构化交付形态"
+    },
+    {
+      "path": "templates/tasting-record-card.md",
+      "layer": "输出模板",
+      "purpose": "结构化交付形态"
+    },
+    {
+      "path": "templates/tasting-script.md",
+      "layer": "输出模板",
+      "purpose": "结构化交付形态"
+    },
+    {
+      "path": "templates/vitola-cards.md",
+      "layer": "输出模板",
+      "purpose": "结构化交付形态"
+    },
+    {
+      "path": "tests/test_gates.py",
+      "layer": "测试",
+      "purpose": "自动化断言"
+    },
+    {
+      "path": "tests/trigger-baseline.md",
+      "layer": "测试",
+      "purpose": "自动化断言"
+    },
+    {
+      "path": "workflows/_index.md",
+      "layer": "场景编排",
+      "purpose": "场景路由与加载清单"
+    },
+    {
+      "path": "workflows/d1-select-buy/recommend-cigar.md",
+      "layer": "场景编排",
+      "purpose": "场景路由与加载清单"
+    },
+    {
+      "path": "workflows/d1-select-buy/verify-and-avoid.md",
+      "layer": "场景编排",
+      "purpose": "场景路由与加载清单"
+    },
+    {
+      "path": "workflows/d2-store-fix/diagnose-burn.md",
+      "layer": "场景编排",
+      "purpose": "场景路由与加载清单"
+    },
+    {
+      "path": "workflows/d2-store-fix/storage-care.md",
+      "layer": "场景编排",
+      "purpose": "场景路由与加载清单"
+    },
+    {
+      "path": "workflows/d3-taste-pair/pairing.md",
+      "layer": "场景编排",
+      "purpose": "场景路由与加载清单"
+    },
+    {
+      "path": "workflows/d3-taste-pair/tasting-guide.md",
+      "layer": "场景编排",
+      "purpose": "场景路由与加载清单"
+    },
+    {
+      "path": "workflows/d4-learn-social/etiquette-guide.md",
+      "layer": "场景编排",
+      "purpose": "场景路由与加载清单"
+    },
+    {
+      "path": "workflows/d4-learn-social/glossary-lookup.md",
+      "layer": "场景编排",
+      "purpose": "场景路由与加载清单"
+    },
+    {
+      "path": "workflows/d4-learn-social/knowledge-qa.md",
+      "layer": "场景编排",
+      "purpose": "场景路由与加载清单"
+    },
+    {
+      "path": "workflows/d5-collect-invest/cellar-ledger.md",
+      "layer": "场景编排",
+      "purpose": "场景路由与加载清单"
+    },
+    {
+      "path": "workflows/d5-collect-invest/collection-risk.md",
+      "layer": "场景编排",
+      "purpose": "场景路由与加载清单"
+    },
+    {
+      "path": "workflows/d6-content-reuse/content-reuse.md",
+      "layer": "场景编排",
+      "purpose": "场景路由与加载清单"
+    }
+  ]
+}

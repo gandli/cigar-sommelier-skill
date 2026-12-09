@@ -1,0 +1,482 @@
+{
+  "version": "3.0.0",
+  "basisDate": "2026-10-19",
+  "source": "references/knowledge/04-brands.md",
+  "mirror": "references/knowledge/04-brands.md",
+  "items": [
+    {
+      "id": "cohiba",
+      "name": "高希霸",
+      "nameEn": "Cohiba",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "古巴雪茄之王，浓郁复杂，平衡优雅",
+      "series": [
+        "Siglo 系列",
+        "Línea Clásica",
+        "Behike",
+        "Maduro 5"
+      ],
+      "priceBand": "参考区间 200-2000+ 元/支",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "montecristo",
+      "name": "蒙特克里斯托",
+      "nameEn": "Montecristo",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "平衡、浓郁、经典古巴味",
+      "series": [
+        "No.1-No.5",
+        "Edmundo 系列",
+        "Línea 1935",
+        "Open 系列"
+      ],
+      "priceBand": "参考区间 100-500 元/支",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "romeo-y-julieta",
+      "name": "罗密欧与朱丽叶",
+      "nameEn": "Romeo y Julieta",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "中等浓郁，优雅，花香木质",
+      "series": [
+        "Churchill",
+        "No.1-No.3",
+        "Reserva Real",
+        "Wide Churchill"
+      ],
+      "priceBand": "参考区间 80-400 元/支",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "partagas",
+      "name": "帕特加斯",
+      "nameEn": "Partagás",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "浓郁厚重，泥土皮革香料",
+      "series": [
+        "Serie D No.4",
+        "Lusitanias",
+        "Serie P No.2",
+        "8-9-8"
+      ],
+      "priceBand": "参考区间 100-500 元/支",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "hoyo-de-monterrey",
+      "name": "好友蒙特雷",
+      "nameEn": "Hoyo de Monterrey",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "优雅细腻，中等偏淡，花香草本",
+      "series": [
+        "Epicure No.1/No.2",
+        "Double Corona",
+        "Le Hoyo 系列"
+      ],
+      "priceBand": "参考区间 80-400 元/支",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "trinidad",
+      "name": "特立尼达",
+      "nameEn": "Trinidad",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "中等浓郁，青草皮革香料，辨识度高",
+      "series": [
+        "Fundadores",
+        "Reyes",
+        "Vigía"
+      ],
+      "priceBand": "参考区间 200-800 元/支",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "h-upmann",
+      "name": "乌普曼",
+      "nameEn": "H. Upmann",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "温和优雅，银行家品牌",
+      "series": [
+        "Magnum 系列",
+        "Connoisseur 系列"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "punch",
+      "name": "潘趣",
+      "nameEn": "Punch",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "英国市场经典，浓郁",
+      "series": [
+        "Double Corona",
+        "Punch Punch"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "bolivar",
+      "name": "玻利瓦尔",
+      "nameEn": "Bolivar",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "最浓郁的古巴品牌之一",
+      "series": [
+        "Royal Coronas",
+        "Belicosos Finos"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "san-cristobal",
+      "name": "圣克里斯托",
+      "nameEn": "San Cristóbal de la Habana",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "1999 年创立，纪念哈瓦那建城",
+      "series": [
+        "El Príncipe",
+        "La Fuerza"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "rafael-gonzalez",
+      "name": "拉斐尔·冈萨雷斯",
+      "nameEn": "Rafael González",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "小众优雅品牌",
+      "series": [
+        "Panetelas Extra"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "el-rey-del-mundo",
+      "name": "世界之王",
+      "nameEn": "El Rey del Mundo",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "淡雅经典",
+      "series": [
+        "Choix Supreme",
+        "Robusto Larga"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "sancho-panza",
+      "name": "桑丘·潘沙",
+      "nameEn": "Sancho Panza",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "文学人物命名，中等浓郁",
+      "series": [
+        "Non Plus",
+        "Belicosos"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "juan-lopez",
+      "name": "胡安·洛佩斯",
+      "nameEn": "Juan López",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "小众但品质佳",
+      "series": [
+        "Selección No.1/No.2"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "quai-dorsay",
+      "name": "奥赛码头",
+      "nameEn": "Quai d'Orsay",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "法国市场品牌，淡雅",
+      "series": [
+        "No.50",
+        "No.54"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "vegas-robaina",
+      "name": "维加斯·罗巴伊纳",
+      "nameEn": "Vegas Robaina",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "以著名烟农命名",
+      "series": [
+        "Famosos",
+        "Unicos"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "cuaba",
+      "name": "库阿巴",
+      "nameEn": "Cuaba",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "专门做异型（Figurados）",
+      "series": [
+        "Divinos",
+        "Distinguidos"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "diplomaticos",
+      "name": "外交官",
+      "nameEn": "Diplomáticos",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "小品牌",
+      "series": [
+        "No.2",
+        "No.4"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "jose-l-piedra",
+      "name": "何塞·皮耶德拉",
+      "nameEn": "José L. Piedra",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "入门级，短填料",
+      "series": [
+        "Cazadores",
+        "Conservas"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "guantanamera",
+      "name": "关塔那摩",
+      "nameEn": "Guantanamera",
+      "origin": "古巴",
+      "tier": "cuban",
+      "style": "入门级，机器制造",
+      "series": [
+        "Cristales",
+        "Minutos"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "davidoff",
+      "name": "大卫杜夫",
+      "nameEn": "Davidoff",
+      "origin": "多米尼加/尼加拉瓜等",
+      "tier": "new-world",
+      "style": "优雅精致平衡，奶油坚果雪松",
+      "series": [
+        "白标系列",
+        "Millennium Blend",
+        "Colorado",
+        "Nicaragua",
+        "Master Selection"
+      ],
+      "priceBand": "参考区间 150-1000+ 元/支",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "arturo-fuente",
+      "name": "阿图罗·富恩特",
+      "nameEn": "Arturo Fuente",
+      "origin": "多米尼加/尼加拉瓜等",
+      "tier": "new-world",
+      "style": "从温和到浓郁都有，Opus X 为里程碑",
+      "series": [
+        "Opus X",
+        "Hemingway",
+        "Don Carlos",
+        "Rosado Sungrown",
+        "858"
+      ],
+      "priceBand": "参考区间 80-500 元/支",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "padron",
+      "name": "帕德龙",
+      "nameEn": "Padron",
+      "origin": "多米尼加/尼加拉瓜等",
+      "tier": "new-world",
+      "style": "浓郁饱满，泥土皮革巧克力胡椒",
+      "series": [
+        "1964 Anniversary",
+        "1926 Series",
+        "Family Reserve"
+      ],
+      "priceBand": "参考区间 100-600 元/支",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "my-father",
+      "name": "我的父亲",
+      "nameEn": "My Father",
+      "origin": "多米尼加/尼加拉瓜等",
+      "tier": "new-world",
+      "style": "浓郁复杂，胡椒皮革咖啡甜感",
+      "series": [
+        "My Father 主线",
+        "Le Bijou 1922",
+        "Flor de las Antillas",
+        "La Opulencia"
+      ],
+      "priceBand": "参考区间 100-500 元/支",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "oliva",
+      "name": "奥利瓦",
+      "nameEn": "Oliva",
+      "origin": "多米尼加/尼加拉瓜等",
+      "tier": "new-world",
+      "style": "平衡浓郁，咖啡巧克力香料，性价比高",
+      "series": [
+        "Serie V",
+        "Master Blends 3",
+        "Cain",
+        "Connecticut",
+        "G 系列"
+      ],
+      "priceBand": "参考区间 60-300 元/支",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "drew-estate",
+      "name": "德鲁庄园",
+      "nameEn": "Drew Estate",
+      "origin": "多米尼加/尼加拉瓜等",
+      "tier": "new-world",
+      "style": "创新非传统风格",
+      "series": [
+        "Liga Privada No.9",
+        "Liga Privada T52",
+        "Undercrown",
+        "Acid"
+      ],
+      "priceBand": "参考区间 80-400 元/支",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "la-flor-dominicana",
+      "name": "多米尼加之花",
+      "nameEn": "La Flor Dominicana",
+      "origin": "多米尼加/尼加拉瓜等",
+      "tier": "new-world",
+      "style": "浓郁型代表",
+      "series": [
+        "Ligero 系列",
+        "Double Ligero"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "macanudo",
+      "name": "马卡努多",
+      "nameEn": "Macanudo",
+      "origin": "多米尼加/尼加拉瓜等",
+      "tier": "new-world",
+      "style": "温和奶油风格，美国市场畅销",
+      "series": [
+        "Cafe",
+        "Connecticut"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "great-wall",
+      "name": "长城雪茄",
+      "nameEn": "Great Wall",
+      "origin": "中国",
+      "tier": "china",
+      "style": "中国雪茄领导品牌，融合四川毛烟与进口烟叶",
+      "series": [
+        "高端系列",
+        "经典系列",
+        "盛世系列",
+        "日常系列"
+      ],
+      "priceBand": "参考区间 20-300 元/支",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "wang-guan",
+      "name": "王冠雪茄",
+      "nameEn": "Wang Guan",
+      "origin": "中国",
+      "tier": "china",
+      "style": "性价比不错",
+      "series": [
+        "智者系列",
+        "原味系列",
+        "梅兰竹菊"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "taishan",
+      "name": "泰山雪茄",
+      "nameEn": "Taishan",
+      "origin": "中国",
+      "tier": "china",
+      "style": "文化主题",
+      "series": [
+        "儒风系列",
+        "將軍系列"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    },
+    {
+      "id": "huanghelou",
+      "name": "黄鹤楼雪茄",
+      "nameEn": "Huanghelou",
+      "origin": "中国",
+      "tier": "china",
+      "style": "文化主题包装",
+      "series": [
+        "雪之韵系列",
+        "1916",
+        "逍遥 6 号"
+      ],
+      "priceBand": "参考区间 参考渠道为准",
+      "sourceLevel": "A"
+    }
+  ]
+}

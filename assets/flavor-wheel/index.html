@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雪茄风味轮 · 品吸打标卡</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#faf8f5;color:#2c2418;padding:24px;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:22px;font-weight:600;margin-bottom:4px;color:#4a3620}
+.sub{font-size:13px;color:#8a7a63;margin-bottom:20px}
+.card{background:#fff;border:1px solid #e8e0d4;border-radius:10px;padding:18px;margin-bottom:16px}
+.card h2{font-size:15px;font-weight:600;margin-bottom:12px;color:#5c4527;border-left:3px solid #b8925a;padding-left:9px}
+.scales{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.scale label{display:block;font-size:13px;color:#6b5a42;margin-bottom:6px;font-weight:500}
+.opts{display:flex;gap:5px;flex-wrap:wrap}
+.opt{flex:1;min-width:32px;text-align:center;padding:6px 4px;font-size:12px;border:1px solid #ddd2c0;border-radius:5px;cursor:pointer;background:#fdfcfa;transition:.15s;user-select:none}
+.opt:hover{border-color:#b8925a}
+.opt.on{background:#b8925a;color:#fff;border-color:#b8925a;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.cat h3{font-size:13px;color:#7a6647;margin-bottom:7px;font-weight:600}
+.term{display:inline-block;font-size:12px;padding:4px 9px;margin:0 5px 5px 0;border:1px solid #ddd2c0;border-radius:13px;cursor:pointer;background:#fdfcfa;transition:.15s;user-select:none}
+.term:hover{border-color:#b8925a}
+.term.on{background:#5c4527;color:#fff;border-color:#5c4527}
+.term small{opacity:.65;font-size:10px;margin-left:3px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.fields label{font-size:12px;color:#7a6647;display:block;margin-bottom:4px}
+.fields input,.fields textarea{width:100%;padding:7px 9px;font-size:13px;border:1px solid #ddd2c0;border-radius:5px;font-family:inherit;background:#fdfcfa}
+.fields textarea{resize:vertical;min-height:52px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{padding:9px 18px;font-size:13px;border-radius:6px;cursor:pointer;border:1px solid #b8925a;background:#b8925a;color:#fff;font-family:inherit;transition:.15s}
+button:hover{opacity:.88}
+button.ghost{background:#fff;color:#7a6647}
+.note{font-size:12px;color:#8a7a63;margin-top:10px;padding-top:10px;border-top:1px dashed #e0d6c5}
+#out{white-space:pre-wrap;font-size:13px;background:#f7f3ec;border:1px solid #e0d6c5;border-radius:7px;padding:14px;display:none;max-height:340px;overflow:auto;font-family:ui-monospace,Menlo,monospace;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>雪茄风味轮 · 品吸打标卡</h1>
+  <p class="sub">勾选刻度与风味词，记录你的品吸体验。数据仅存于本页，不上传。</p>
+
+  <div class="card">
+    <h2>刻度区</h2>
+    <div class="scales" id="scales"></div>
+  </div>
+
+  <div class="card">
+    <h2>风味词</h2>
+    <div class="grid" id="cats"></div>
+  </div>
+
+  <div class="card">
+    <h2>记录字段</h2>
+    <div class="fields">
+      <div><label>品牌型号</label><input id="f-brand" placeholder="如 Montecristo No.4"></div>
+      <div><label>尺寸（长度/环径）</label><input id="f-size" placeholder="如 5.0in / 50"></div>
+      <div><label>养护状态</label><input id="f-care" placeholder="如 69% / 醒茄 30 分钟"></div>
+      <div><label>搭配饮品</label><input id="f-pair" placeholder="如 雪莉桶威士忌"></div>
+      <div><label>前段风味</label><input id="f-p1" placeholder="2-3 个词"></div>
+      <div><label>中段风味</label><input id="f-p2" placeholder="2-3 个词"></div>
+      <div><label>后段风味</label><input id="f-p3" placeholder="2-3 个词"></div>
+      <div><label>燃烧状况</label><input id="f-burn" placeholder="如 一次补火"></div>
+    </div>
+    <div style="margin-top:10px"><label style="font-size:12px;color:#7a6647;display:block;margin-bottom:4px">综合判断</label>
+      <textarea id="f-sum" placeholder="是否愿意复购、整体印象"></textarea></div>
+  </div>
+
+  <div class="card">
+    <div class="btns">
+      <button onclick="gen()">生成记录</button>
+      <button class="ghost" onclick="reset()">清空</button>
+      <button class="ghost" onclick="copyOut()">复制</button>
+      <button onclick="exportPNG()">导出 PNG</button>
+      <button class="ghost" onclick="window.print()">打印</button>
+    </div>
+    <pre id="out"></pre>
+    <p class="note">数据源：风味轮官方数据文件（唯一权威源）。个人口感存在差异，本记录为个人体验，不构成评价结论。</p>
+  </div>
+</div>
+
+<script>
+// ==BUILD:DATA:START==
+// 本数据块由 scripts/build_assets.py 自动生成，请勿手工编辑。
+// 权威源：data/flavor-data.json
+const DATA = {
+  "scales": [
+    {
+      "k": "强度",
+      "opts": [
+        "轻",
+        "中偏轻",
+        "中",
+        "中偏重",
+        "重"
+      ]
+    },
+    {
+      "k": "甜度",
+      "opts": [
+        "无",
+        "中等",
+        "明显"
+      ]
+    },
+    {
+      "k": "辛辣",
+      "opts": [
+        "无",
+        "中等",
+        "强烈"
+      ]
+    },
+    {
+      "k": "醇厚度",
+      "opts": [
+        "轻",
+        "中",
+        "重"
+      ]
+    },
+    {
+      "k": "余味长度",
+      "opts": [
+        "回味quickly散",
+        "停留十数秒",
+        "停留半分钟以上"
+      ]
+    }
+  ],
+  "cats": [
+    {
+      "n": "木质类",
+      "t": [
+        [
+          "雪松",
+          "Cedar"
+        ],
+        [
+          "橡木",
+          "Oak"
+        ],
+        [
+          "檀香",
+          "Sandalwood"
+        ],
+        [
+          "松木",
+          "Pine"
+        ],
+        [
+          "杉木",
+          "Fir"
+        ]
+      ]
+    },
+    {
+      "n": "坚果类",
+      "t": [
+        [
+          "杏仁",
+          "Almond"
+        ],
+        [
+          "腰果",
+          "Cashew"
+        ],
+        [
+          "榛子",
+          "Hazelnut"
+        ],
+        [
+          "花生",
+          "Peanut"
+        ],
+        [
+          "核桃",
+          "Walnut"
+        ],
+        [
+          "栗子",
+          "Chestnut"
+        ]
+      ]
+    },
+    {
+      "n": "甜香类",
+      "t": [
+        [
+          "奶油",
+          "Cream"
+        ],
+        [
+          "焦糖",
+          "Caramel"
+        ],
+        [
+          "蜂蜜",
+          "Honey"
+        ],
+        [
+          "香草",
+          "Vanilla"
+        ],
+        [
+          "太妃糖",
+          "Toffee"
+        ],
+        [
+          "红糖",
+          "Brown Sugar"
+        ],
+        [
+          "枫糖",
+          "Maple"
+        ]
+      ]
+    },
+    {
+      "n": "香料类",
+      "t": [
+        [
+          "黑胡椒",
+          "Black Pepper"
+        ],
+        [
+          "白胡椒",
+          "White Pepper"
+        ],
+        [
+          "肉桂",
+          "Cinnamon"
+        ],
+        [
+          "丁香",
+          "Clove"
+        ],
+        [
+          "肉豆蔻",
+          "Nutmeg"
+        ],
+        [
+          "姜",
+          "Ginger"
+        ]
+      ]
+    },
+    {
+      "n": "土质与皮革类",
+      "t": [
+        [
+          "皮革",
+          "Leather"
+        ],
+        [
+          "泥土",
+          "Earth"
+        ],
+        [
+          "蘑菇",
+          "Mushroom"
+        ],
+        [
+          "苔藓",
+          "Moss"
+        ],
+        [
+          "矿物质",
+          "Mineral"
+        ],
+        [
+          "烟草本味",
+          "Tobacco"
+        ]
+      ]
+    },
+    {
+      "n": "植物与草本类",
+      "t": [
+        [
+          "青草",
+          "Grass"
+        ],
+        [
+          "茶叶",
+          "Tea"
+        ],
+        [
+          "干草",
+          "Hay"
+        ],
+        [
+          "花香",
+          "Floral"
+        ],
+        [
+          "薄荷",
+          "Mint"
+        ]
+      ]
+    },
+    {
+      "n": "烘焙类",
+      "t": [
+        [
+          "咖啡",
+          "Coffee"
+        ],
+        [
+          "可可",
+          "Cocoa"
+        ],
+        [
+          "黑巧克力",
+          "Dark Chocolate"
+        ],
+        [
+          "烤面包",
+          "Toast"
+        ],
+        [
+          "饼干",
+          "Biscuit"
+        ]
+      ]
+    },
+    {
+      "n": "水果类",
+      "t": [
+        [
+          "柑橘",
+          "Citrus"
+        ],
+        [
+          "葡萄干",
+          "Raisin"
+        ],
+        [
+          "无花果",
+          "Fig"
+        ],
+        [
+          "樱桃",
+          "Cherry"
+        ],
+        [
+          "苹果",
+          "Apple"
+        ],
+        [
+          "枣",
+          "Date"
+        ],
+        [
+          "李子",
+          "Plum"
+        ]
+      ]
+    },
+    {
+      "n": "其他",
+      "t": [
+        [
+          "盐味",
+          "Salt"
+        ],
+        [
+          "烟熏",
+          "Smoke"
+        ],
+        [
+          "氨味",
+          "Ammonia"
+        ],
+        [
+          "金属味",
+          "Metallic"
+        ]
+      ]
+    }
+  ]
+};
+// ==BUILD:DATA:END==
+const sel = {};
+
+function render(){
+  const sc = document.getElementById("scales");
+  DATA.scales.forEach((s,i)=>{
+    let h = '<div class="scale"><label>'+s.k+'</label><div class="opts">';
+    s.opts.forEach((o,j)=>{
+      const id = "s"+i+"_"+j;
+      h += '<div class="opt" id="'+id+'" onclick="pick(\'s'+i+'\','+j+',\''+o+'\')">'+o+'</div>';
+    });
+    sc.insertAdjacentHTML("beforeend", h+"</div></div>");
+  });
+  const cs = document.getElementById("cats");
+  DATA.cats.forEach((c,i)=>{
+    let h = '<div class="cat"><h3>'+c.n+'</h3>';
+    c.t.forEach((t,j)=>{
+      h += '<span class="term" id="t'+i+'_'+j+'" onclick="tog(\''+t[0]+'\',\'t'+i+'_'+j+'\')">'+t[0]+'<small>'+t[1]+'</small></span>';
+    });
+    cs.insertAdjacentHTML("beforeend", h+"</div>");
+  });
+}
+function pick(group, idx, label){
+  sel[group] = label;
+  document.querySelectorAll('[id^="'+group+'_"]').forEach(e=>e.classList.remove("on"));
+  document.getElementById(group+"_"+idx).classList.add("on");
+}
+const picked = new Set();
+function tog(zh, id){
+  const el = document.getElementById(id);
+  if(picked.has(zh)){ picked.delete(zh); el.classList.remove("on"); }
+  else { picked.add(zh); el.classList.add("on"); }
+}
+const g = id => (document.getElementById(id).value || "—").trim();
+function gen(){
+  let s = "【品吸记录】\n";
+  s += "品牌型号：" + g("f-brand") + "\n";
+  s += "尺寸：" + g("f-size") + "\n";
+  s += "养护状态：" + g("f-care") + "\n";
+  s += "搭配：" + g("f-pair") + "\n\n";
+  s += "前段：" + g("f-p1") + "\n中段：" + g("f-p2") + "\n后段：" + g("f-p3") + "\n\n";
+  s += "刻度：";
+  DATA.scales.forEach((sc,i)=>{ s += sc.k + "「" + (sel["s"+i]||"—") + "」 "; });
+  s += "\n风味词：" + (picked.size ? Array.from(picked).join("、") : "—");
+  s += "\n\n燃烧：" + g("f-burn") + "\n综合：" + g("f-sum") + "\n\n";
+  s += "注：个人口感存在差异，以上为个人体验记录，不构成评价结论。";
+  const o = document.getElementById("out"); o.textContent = s; o.style.display="block";
+}
+function reset(){
+  picked.clear(); Object.keys(sel).forEach(k=>delete sel[k]);
+  document.querySelectorAll(".on").forEach(e=>e.classList.remove("on"));
+  document.querySelectorAll("input,textarea").forEach(e=>e.value="");
+  document.getElementById("out").style.display="none";
+}
+function copyOut(){
+  const t = document.getElementById("out").textContent;
+  if(!t){ alert("请先生成记录"); return; }
+  navigator.clipboard.writeText(t).then(()=>alert("已复制到剪贴板")).catch(()=>alert("复制失败，请手动选择"));
+}
+function exportPNG(){
+  // 若未生成记录，先自动生成
+  const out = document.getElementById("out");
+  if(!out.textContent || out.style.display === "none"){ gen(); }
+  const src = document.querySelector(".wrap");
+  const w = src.offsetWidth, h = src.offsetHeight;
+  const scale = 2;
+  const cv = document.createElement("canvas");
+  cv.width = w * scale; cv.height = h * scale;
+  const ctx = cv.getContext("2d");
+  ctx.scale(scale, scale);
+  ctx.fillStyle = "#faf8f5"; ctx.fillRect(0, 0, w, h);
+  const clone = src.cloneNode(true);
+  clone.style.margin = "0"; clone.style.padding = "0";
+  // 移除交互元素，避免导出图出现按钮
+  clone.querySelectorAll("button").forEach(b => b.remove());
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '">'
+    + '<foreignObject width="100%" height="100%">'
+    + new XMLSerializer().serializeToString(clone)
+    + '</foreignObject></svg>';
+  const img = new Image();
+  img.onload = () => {
+    ctx.drawImage(img, 0, 0);
+    const a = document.createElement("a");
+    a.download = "雪茄风味轮打标卡.png";
+    a.href = cv.toDataURL("image/png");
+    a.click();
+  };
+  img.onerror = () => alert("导出失败，可使用「打印」功能另存为图片或 PDF。");
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+render();
+</script>
+</body>
+</html>

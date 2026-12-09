@@ -1,0 +1,37 @@
+name: validate
+
+# 只读校验：不执行发布、打包、上传或任何外部写入
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  schedule:
+    # 每周一 09:00 UTC 检查易腐信息是否超期
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 1. 包结构与合规门禁
+        run: python3 scripts/validate_skill.py
+
+      - name: 2. 数据文件与 schema 校验
+        run: python3 scripts/validate_data.py
+
+      - name: 3. 广告红线扫描
+        run: python3 scripts/check_ad_redlines.py
+
+      - name: 4. 易腐信息超期检查
+        run: python3 scripts/check_perishable_age.py
+
+      - name: 5. 门禁自动化测试
+        run: python3 tests/test_gates.py

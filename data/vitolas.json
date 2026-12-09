@@ -1,0 +1,202 @@
+{
+  "version": "3.0.0",
+  "basisDate": "2026-10-19",
+  "source": "references/knowledge/01-fundamentals.md",
+  "mirror": "config/thresholds.yaml",
+  "items": [
+    {
+      "id": "petit-corona",
+      "name": "Petit Corona",
+      "type": "parejo",
+      "lengthIn": 4.5,
+      "ringMin": 40,
+      "ringMax": 42,
+      "smokeMinutes": 30,
+      "suitableFor": [
+        "短时品吸",
+        "午休"
+      ]
+    },
+    {
+      "id": "corona",
+      "name": "Corona",
+      "type": "parejo",
+      "lengthIn": 5.5,
+      "ringMin": 42,
+      "ringMax": 44,
+      "smokeMinutes": 35,
+      "suitableFor": [
+        "新手入门",
+        "下午茶"
+      ]
+    },
+    {
+      "id": "robusto",
+      "name": "Robusto",
+      "type": "parejo",
+      "lengthIn": 5.0,
+      "ringMin": 50,
+      "ringMax": 54,
+      "smokeMinutes": 45,
+      "suitableFor": [
+        "日常",
+        "晚间"
+      ]
+    },
+    {
+      "id": "toro",
+      "name": "Toro",
+      "type": "parejo",
+      "lengthIn": 6.0,
+      "ringMin": 50,
+      "ringMax": 52,
+      "smokeMinutes": 55,
+      "suitableFor": [
+        "晚间独处",
+        "长谈"
+      ]
+    },
+    {
+      "id": "churchill",
+      "name": "Churchill",
+      "type": "parejo",
+      "lengthIn": 7.0,
+      "ringMin": 47,
+      "ringMax": 50,
+      "smokeMinutes": 75,
+      "suitableFor": [
+        "长谈",
+        "正式场合"
+      ]
+    },
+    {
+      "id": "lancero",
+      "name": "Lancero",
+      "type": "parejo",
+      "lengthIn": 7.5,
+      "ringMin": 38,
+      "ringMax": 40,
+      "smokeMinutes": 70,
+      "suitableFor": [
+        "资深",
+        "细腻品鉴"
+      ]
+    },
+    {
+      "id": "double-corona",
+      "name": "Double Corona",
+      "type": "parejo",
+      "lengthIn": 7.75,
+      "ringMin": 49,
+      "ringMax": 52,
+      "smokeMinutes": 100,
+      "suitableFor": [
+        "长时间品鉴",
+        "收藏"
+      ]
+    },
+    {
+      "id": "presidente",
+      "name": "Presidente",
+      "type": "parejo",
+      "lengthIn": 8.0,
+      "ringMin": 50,
+      "ringMax": 50,
+      "smokeMinutes": 110,
+      "suitableFor": [
+        "仪式感",
+        "特殊场合"
+      ]
+    },
+    {
+      "id": "half-corona",
+      "name": "Half Corona",
+      "type": "parejo",
+      "lengthIn": 3.5,
+      "ringMin": 44,
+      "ringMax": 46,
+      "smokeMinutes": 20,
+      "suitableFor": [
+        "极短时",
+        "快节奏"
+      ]
+    },
+    {
+      "id": "petit-edmundo",
+      "name": "Petit Edmundo",
+      "type": "parejo",
+      "lengthIn": 4.33,
+      "ringMin": 52,
+      "ringMax": 52,
+      "smokeMinutes": 35,
+      "suitableFor": [
+        "短时浓郁"
+      ]
+    },
+    {
+      "id": "torpedo",
+      "name": "Torpedo",
+      "type": "figurado",
+      "lengthIn": 6.13,
+      "ringMin": 52,
+      "ringMax": 52,
+      "smokeMinutes": 60,
+      "suitableFor": [
+        "资深",
+        "集中风味"
+      ]
+    },
+    {
+      "id": "belicoso",
+      "name": "Belicoso",
+      "type": "figurado",
+      "lengthIn": 5.5,
+      "ringMin": 50,
+      "ringMax": 52,
+      "smokeMinutes": 50,
+      "suitableFor": [
+        "中等经验",
+        "风味集中"
+      ]
+    },
+    {
+      "id": "perfecto",
+      "name": "Perfecto",
+      "type": "figurado",
+      "lengthIn": 6.0,
+      "ringMin": 48,
+      "ringMax": 52,
+      "smokeMinutes": 60,
+      "suitableFor": [
+        "传统形制",
+        "资深"
+      ]
+    },
+    {
+      "id": "pyramid",
+      "name": "Pyramid",
+      "type": "figurado",
+      "lengthIn": 6.13,
+      "ringMin": 52,
+      "ringMax": 54,
+      "smokeMinutes": 60,
+      "suitableFor": [
+        "资深",
+        "锥形头"
+      ]
+    },
+    {
+      "id": "culebra",
+      "name": "Culebra",
+      "type": "figurado",
+      "lengthIn": 5.75,
+      "ringMin": 38,
+      "ringMax": 39,
+      "smokeMinutes": 45,
+      "suitableFor": [
+        "分享",
+        "三人共抽"
+      ]
+    }
+  ]
+}

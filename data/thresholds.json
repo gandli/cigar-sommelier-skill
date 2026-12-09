@@ -1,0 +1,123 @@
+{
+  "version": "3.0.0",
+  "basisDate": "2026-10-19",
+  "source": "config/thresholds.yaml",
+  "mirror": "config/thresholds.yaml",
+  "temperature": {
+    "unit": "°C",
+    "range_ideal": [
+      18,
+      22
+    ],
+    "center": 20,
+    "danger_high": 28,
+    "danger_low": 16,
+    "caution_high": 25,
+    "note": "稳定比绝对值重要；波动控制在 ±2°C 内"
+  },
+  "humidity": {
+    "unit": "% RH",
+    "range_ideal": [
+      65,
+      72
+    ],
+    "center": 70,
+    "aging_preferred": [
+      65,
+      68
+    ],
+    "danger_high": 75,
+    "danger_low": 60,
+    "caution_high": 73,
+    "note": "稳定比绝对值重要；波动控制在 ±3% 内"
+  },
+  "aging": {
+    "stages": [
+      {
+        "period": "0-3 月",
+        "change": "可能有氨味、青草味、辛辣",
+        "advice": "不要急着抽"
+      },
+      {
+        "period": "3-6 月",
+        "change": "杂味散去，风味开始融合",
+        "advice": "入门级可以抽"
+      },
+      {
+        "period": "6-12 月",
+        "change": "开始圆润，平衡度提升",
+        "advice": "多数雪茄适饮期"
+      },
+      {
+        "period": "1-3 年",
+        "change": "辛辣感消失，陈香出现",
+        "advice": "好雪茄的黄金期"
+      },
+      {
+        "period": "3-5 年",
+        "change": "复杂陈香",
+        "advice": "顶级雪茄的巅峰"
+      },
+      {
+        "period": "5-10 年",
+        "change": "继续发展，更柔和",
+        "advice": "浓郁型才有陈年潜力"
+      },
+      {
+        "period": "10 年+",
+        "change": "可能开始变淡",
+        "advice": "视保存与品质"
+      }
+    ]
+  },
+  "recovery": {
+    "steps": [
+      {
+        "week": 1,
+        "target_humidity": "60-65"
+      },
+      {
+        "week": 2,
+        "target_humidity": "65-68"
+      },
+      {
+        "week": 3,
+        "target_humidity": "70"
+      }
+    ],
+    "total_weeks": "2-4",
+    "note": "急加湿会爆衣；恢复后风味可能打折"
+  },
+  "freezing": {
+    "steps": [
+      {
+        "stage": "冷藏",
+        "duration_hours": 24
+      },
+      {
+        "stage": "冷冻",
+        "duration_hours": 72
+      },
+      {
+        "stage": "回冷藏",
+        "duration_hours": 24
+      },
+      {
+        "stage": "室温回温",
+        "duration_hours": "至完全回温（若干小时）"
+      }
+    ],
+    "note": "需密封包装；升降温须缓慢防爆衣"
+  },
+  "smoking_pace": {
+    "interval_sec": [
+      30,
+      60
+    ],
+    "beginner_interval_sec": [
+      60,
+      120
+    ],
+    "note": "慢吸低温；快吸会过热变苦辣"
+  }
+}

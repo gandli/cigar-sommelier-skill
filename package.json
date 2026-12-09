@@ -1,0 +1,20 @@
+{
+  "name": "cigar-sommelier",
+  "version": "3.1.0",
+  "description": "私人雪茄侍师——面向中文用户的雪茄知识与生活方式助手，按场景域组织，含合规护栏与验证体系",
+  "author": "gandli",
+  "license": "Proprietary",
+  "entry": "SKILL.md",
+  "scripts": {
+    "validate": "python3 scripts/validate_skill.py",
+    "validate:data": "python3 scripts/validate_data.py",
+    "check:ad": "python3 scripts/check_ad_redlines.py",
+    "check:age": "python3 scripts/check_perishable_age.py",
+    "test": "python3 tests/test_gates.py",
+    "gate": "python3 scripts/validate_skill.py && python3 scripts/validate_data.py && python3 scripts/check_ad_redlines.py && python3 scripts/check_perishable_age.py && python3 tests/test_gates.py"
+  },
+  "engines": {
+    "python": ">=3.8"
+  },
+  "private": true
+}

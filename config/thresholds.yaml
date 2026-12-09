@@ -1,0 +1,141 @@
+# 数值配置（唯一权威源）
+
+> 版本 v1.0 ｜ 基准日 2026-10-19
+> 说明：所有数值型知识集中于此；知识模块只引用不重复定义。
+> 来源等级：A（行业通行做法）；引用纪律见 `references/methods/m0-05-parameterization.md`
+
+```yaml
+version: "1.0.0"
+basis_date: "2026-10-19"
+
+temperature:
+  unit: "°C"
+  range_ideal: [18, 22]
+  center: 20
+  danger_high: 28
+  danger_low: 16
+  caution_high: 25      # 超过易生虫
+  note: "稳定比绝对值重要；波动控制在 ±2°C 内"
+
+humidity:
+  unit: "% RH"
+  range_ideal: [65, 72]
+  center: 70
+  aging_preferred: [65, 68]   # 长期陈年可稍低
+  danger_high: 75
+  danger_low: 60
+  caution_high: 73
+  note: "稳定比绝对值重要；波动控制在 ±3% 内"
+
+aeration:
+  desc: "醒茄时长与保湿盒湿度对应关系"
+  also_known_as: ["干醒", "Dry Boxing"]
+  mapping:
+    - humidity_range: "62-65"
+      rest_time: "可直接抽或醒 15-30 分钟"
+    - humidity_range: "65-68"
+      rest_time: "醒 30-60 分钟"
+    - humidity_range: "68-72"
+      rest_time: "醒 1-2 小时"
+    - humidity_range: "72+"
+      rest_time: "醒数小时至 1 天"
+  caution: "超过 2 天可能太干"
+
+aging:
+  desc: "醇化阶段与时间对应（以出厂后计）"
+  stages:
+    - period: "0-3 月"
+      change: "可能有氨味、青草味、辛辣"
+      advice: "不要急着抽"
+    - period: "3-6 月"
+      change: "杂味散去，风味开始融合"
+      advice: "入门级可以抽"
+    - period: "6-12 月"
+      change: "开始圆润，平衡度提升"
+      advice: "多数雪茄适饮期"
+    - period: "1-3 年"
+      change: "辛辣感消失，陈香出现"
+      advice: "好雪茄的黄金期"
+    - period: "3-5 年"
+      change: "复杂陈香"
+      advice: "顶级雪茄的巅峰"
+    - period: "5-10 年"
+      change: "继续发展，更柔和"
+      advice: "浓郁型才有陈年潜力"
+    - period: "10 年+"
+      change: "可能开始变淡"
+      advice: "视保存与品质"
+  note: "陈化效果受初始品质与保存条件共同决定，非必然变好"
+
+freezing:
+  desc: "冷冻除虫流程（缓慢升降温度防爆衣）"
+  steps:
+    - stage: "冷藏"
+      duration_hours: 24
+    - stage: "冷冻"
+      duration_hours: 72
+    - stage: "回冷藏"
+      duration_hours: 24
+    - stage: "室温回温"
+      duration_hours: "至完全回温（若干小时）"
+  note: "需密封包装；风味影响小但升降温须缓慢"
+
+recovery:
+  desc: "过干雪茄恢复流程（逐步加湿防爆衣）"
+  steps:
+    - week: 1
+      target_humidity: "60-65"
+    - week: 2
+      target_humidity: "65-68"
+    - week: 3
+      target_humidity: "70"
+  total_weeks: "2-4"
+  note: "急加湿会爆衣；恢复后风味可能打折"
+
+sizes:
+  desc: "标准尺寸对照（长度英寸 / 环径）"
+  parejos:
+    - name: "Petit Corona"
+      length_in: 4.5
+      ring: [40, 42]
+      smoke_time_min: 30
+    - name: "Corona"
+      length_in: 5.5
+      ring: [42, 44]
+      smoke_time_min: 35
+    - name: "Robusto"
+      length_in: 5.0
+      ring: [50, 54]
+      smoke_time_min: 45
+    - name: "Toro"
+      length_in: 6.0
+      ring: [50, 52]
+      smoke_time_min: 55
+    - name: "Churchill"
+      length_in: 7.0
+      ring: [47, 50]
+      smoke_time_min: 75
+    - name: "Lancero"
+      length_in: 7.5
+      ring: [38, 40]
+      smoke_time_min: 70
+    - name: "Double Corona"
+      length_in: 7.75
+      ring: [49, 52]
+      smoke_time_min: 100
+  note: "环径 1 单位 = 1/64 英寸"
+
+smoking_pace:
+  desc: "品吸节奏"
+  interval_sec: [30, 60]
+  beginner_interval_sec: [60, 120]
+  note: "慢吸低温；快吸会过热变苦辣"
+```
+
+---
+
+## 维护要求
+
+- 复核周期：**每季度**
+- 数值变更须同步检查所有引用处
+- 本文件为**唯一权威源**，其他文件不得重复定义数值
