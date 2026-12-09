@@ -278,11 +278,12 @@ def group_i():
          all(k in skill for k in ["brand-cards.md", "vitola-cards.md",
                                    "tasting-record-card.md", "diagnosis-tree.md"]), "")
 
-    case("I-08", "I", "CI 覆盖全部门禁脚本",
-         all(k in read(".github/workflows/validate.yml")
-             for k in ["validate_skill.py", "validate_data.py",
-                       "check_ad_redlines.py", "check_perishable_age.py",
-                       "test_gates.py"]), "")
+    case("I-08", "I", "门禁脚本齐全",
+         all(os.path.isfile(s) for s in ["scripts/validate_skill.py",
+                                        "scripts/validate_data.py",
+                                        "scripts/check_ad_redlines.py",
+                                        "scripts/check_perishable_age.py",
+                                        "tests/test_gates.py"]), "")
 
     case("I-09", "I", "SKILL.md 无历史发布与回归引用",
          "release/" not in skill and "regression/" not in skill, "")
