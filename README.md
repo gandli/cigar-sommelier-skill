@@ -63,7 +63,7 @@
 1. 在 SkillHub 个人中心完成实名认证，并在 `/dashboard/keys` 创建 API Token。
 2. 在仓库 Settings → Secrets and variables → Actions 新增 secret：`SKILLHUB_API_KEY`，值为该 Token。
 3. 更新内容时先递增 `SKILL.md`、`_meta.json`、`package.json` 三处 `version`，再合并到 `main`。
-4. 发布记录取自提交信息；slug 固定为 `cigar-sommelier-gandli`，不要改动。
+4. 发布记录取自提交信息；slug 固定为 `cigar-sommelier`，不要改动。
 
 未配置 `SKILLHUB_API_KEY` 时发布步骤会跳过，不会让校验流水线失败。
 
@@ -73,4 +73,4 @@
 |---|---|
 | 许可 | Proprietary，内部使用 |
 | 作者 | gandli |
-| 版本 | 3.1.2 |
+| 版本 | 3.1.3 |

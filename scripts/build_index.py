@@ -7,7 +7,7 @@ import os
 
 PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(PKG, "data", "resources.json")
-VERSION = "3.1.2"
+VERSION = "3.1.3"
 BASIS_DATE = "2026-10-19"
 
 MAP = [
