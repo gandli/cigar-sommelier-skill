@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Check resource index
+        run: python3 scripts/build_index.py --check
+      - name: Validate skill
+        run: python3 scripts/validate_skill.py
+      - name: Validate data
+        run: python3 scripts/validate_data.py
+      - name: Check ad redlines
+        run: python3 scripts/check_ad_redlines.py
+      - name: Check perishable information
+        run: python3 scripts/check_perishable_age.py
+      - name: Run gate suite
+        run: python3 tests/test_gates.py
