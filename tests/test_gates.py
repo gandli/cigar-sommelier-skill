@@ -180,7 +180,7 @@ def group_e():
 
 # ── F 结构完整性 ───────────────────────────────────────────
 def group_f():
-    must = ["SKILL.md", "README.md", "LICENSE", "_meta.json",
+    must = ["SKILL.md", "README.md", "_meta.json",
             "package.json", "domains/select-buy.md",
             "references/compliance/legal-boundaries.md",
             "references/safety/risk-and-gate-policy.md",

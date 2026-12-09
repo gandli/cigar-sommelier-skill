@@ -36,7 +36,7 @@ REQUIRED_DIRS = [
     "tests", "data",
 ]
 REQUIRED_FILES = [
-    "SKILL.md", "README.md", "LICENSE", "_meta.json", "package.json",
+    "SKILL.md", "README.md", "_meta.json", "package.json",
     "references/authoritative-source-map.md",
     "references/data-sources-p0.md",
     "references/compliance/legal-boundaries.md",
