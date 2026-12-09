@@ -7,7 +7,6 @@ import os
 
 PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(PKG, "data", "resources.json")
-VERSION = "3.1.3"
 BASIS_DATE = "2026-10-19"
 
 MAP = [
@@ -23,6 +22,15 @@ MAP = [
     ("tests/", "测试", "门禁自动化用例"),
     (".github/", "自动化", "持续校验与发布流水线"),
 ]
+
+
+def version():
+    """Read the published version from SKILL.md, the single source of truth."""
+    with open(os.path.join(PKG, "SKILL.md"), encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("version:"):
+                return line.split(":", 1)[1].strip().strip('"').strip("'")
+    raise ValueError("SKILL.md 缺少 version 字段")
 
 
 def describe(rel):
@@ -50,7 +58,7 @@ def collect():
         dirs[:] = [d for d in dirs if d not in (".git", "__pycache__")]
         for name in sorted(files):
             rel = os.path.relpath(os.path.join(root, name), PKG).replace(os.sep, "/")
-            if rel.endswith((".pyc", ".artifact.json")):
+            if name == ".git" or rel.endswith((".pyc", ".artifact.json")):
                 continue
             layer, purpose = describe(rel)
             out.append({"path": rel, "layer": layer, "purpose": purpose})
@@ -59,7 +67,7 @@ def collect():
 
 def build():
     return {
-        "version": VERSION,
+        "version": version(),
         "basisDate": BASIS_DATE,
         "source": "SKILL.md",
         "mirror": "README.md",

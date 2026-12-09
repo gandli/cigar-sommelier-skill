@@ -92,8 +92,10 @@ def parse_frontmatter(text):
 def walk_files():
     out = []
     for root, dirs, files in os.walk(PKG_ROOT):
-        dirs[:] = [d for d in dirs if d != ".git"]
+        dirs[:] = [d for d in dirs if d not in (".git", "__pycache__")]
         for f in files:
+            if f == ".git" or f.endswith(".pyc"):
+                continue
             out.append(os.path.relpath(os.path.join(root, f), PKG_ROOT))
     return sorted(out)
 

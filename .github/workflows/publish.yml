@@ -24,6 +24,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Run local gates
+        run: |
+          python3 scripts/validate_skill.py
+          python3 scripts/validate_data.py
+          python3 scripts/check_ad_redlines.py
+          python3 scripts/check_perishable_age.py
+          python3 tests/test_gates.py
+
       - name: Skip when API key is absent
         if: env.SKILLHUB_API_KEY == ''
         run: echo "SKILLHUB_API_KEY 未配置，跳过 SkillHub 发布。"
