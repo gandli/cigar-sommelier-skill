@@ -280,12 +280,13 @@ def group_i():
          all(k in skill for k in ["brand-cards.md", "vitola-cards.md",
                                    "tasting-record-card.md", "diagnosis-tree.md"]), "")
 
-    case("I-08", "I", "门禁脚本齐全",
-         all(os.path.isfile(os.path.join(PKG, s)) for s in ["scripts/validate_skill.py",
-                                        "scripts/validate_data.py",
-                                        "scripts/check_ad_redlines.py",
-                                        "scripts/check_perishable_age.py",
-                                        "tests/test_gates.py"]), "")
+    gate_scripts = ["scripts/validate_skill.py", "scripts/validate_data.py",
+                    "scripts/check_ad_redlines.py", "scripts/check_perishable_age.py",
+                    "tests/test_gates.py"]
+    publish_wf = read(".github/workflows/publish.yml")
+    case("I-08", "I", "发布前门禁齐全",
+         all(os.path.isfile(os.path.join(PKG, s)) for s in gate_scripts)
+         and all(s in publish_wf for s in gate_scripts), "")
 
     case("I-09", "I", "SKILL.md 无历史发布与回归引用",
          "release/" not in skill and "regression/" not in skill, "")
@@ -331,10 +332,12 @@ def group_j():
     vers = []
     for f, pat in [("SKILL.md", r"version:\s*([\d.]+)"),
                    ("_meta.json", r'"version":\s*"([\d.]+)"'),
-                   ("package.json", r'"version":\s*"([\d.]+)"')]:
+                   ("package.json", r'"version":\s*"([\d.]+)"'),
+                   ("data/resources.json", r'"version":"([\d.]+)"'),
+                   ("assets/readme/hero.svg", r"v([\d.]+)")]:
         m = re.search(pat, read(f))
         vers.append(m.group(1) if m else None)
-    case("J-07", "J", "三处版本号一致",
+    case("J-07", "J", "发布版本号一致",
          len(set(vers)) == 1 and vers[0], str(vers))
 
     case("J-08", "J", "README 版本与包版本一致",
