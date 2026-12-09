@@ -355,6 +355,7 @@ def group_j():
 
 def group_k():
     taste = read("domains/taste-pair.md")
+    select = read("domains/select-buy.md")
     skill = read("SKILL.md")
     card = read("templates/visual-observation.md")
     registry = read("references/p3-registry.md")
@@ -371,6 +372,10 @@ def group_k():
          "m3-01" not in registry and "domains/taste-pair.md" in registry, "")
     case("K-05", "K", "直接事实查询使用最小答案",
          "直接事实" in skill and "最小精确短语" in skill, "")
+    case("K-06", "K", "入门购买回答去 AI 味",
+         all(x in skill for x in ["像懂行的朋友", "不要先解释方法论",
+                                  "合规提示只写必要的一句"])
+         and "入门购买快速回答" in select, "")
 
 
 def main():
