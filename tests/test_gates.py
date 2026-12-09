@@ -186,10 +186,14 @@ def group_e():
     platform = read("references/compliance/platform-compliance.md")
     case("E-06", "E", "平台合规基线齐全",
          all(x in platform for x in ["SkillHub", "WorkBuddy",
-                                     "AI 生成内容", "禁止上传二进制文件"]), "")
+                                     "发布后不可修改", "禁止上传二进制文件",
+                                     "AI 生成内容", "单独同意"]), "")
     skill = read("SKILL.md")
     case("E-07", "E", "AI 输出标识与专业边界",
-         "AI 整理属性" in skill and "吸烟有害健康" in skill, "")
+         all(x in skill for x in ["AI 整理属性", "不构成专业意见",
+                                  "直接事实问答不套", "吸烟有害健康",
+                                  "单独同意"])
+         and "不构成医疗、法律或投资建议" in platform, "")
 
 
 # ── F 结构完整性 ───────────────────────────────────────────

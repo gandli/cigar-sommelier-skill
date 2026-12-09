@@ -25,6 +25,7 @@ BASIS_FILES = [
     "references/compliance/legal-boundaries.md",
     "references/compliance/advertising-redlines.md",
     "references/compliance/commercial-data-boundaries.md",
+    "references/compliance/platform-compliance.md",
     "references/safety/risk-and-gate-policy.md",
     "references/data-sources-p0.md",
     "references/p3-registry.md",
